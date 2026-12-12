@@ -67,10 +67,9 @@ header h1::after{content:' ▾';font-size:.78rem;color:var(--muted)}
 .icon-btn:hover{background:var(--hover)}
 .menu-btn{background:var(--line-soft)}
 .today-btn{font-size:.78rem;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
-.fbtn{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:999px;white-space:nowrap;font-weight:600;font-size:.82rem;position:relative}
-.fbtn.open{background:var(--hover);border-color:var(--accent)}
-.fbtn.active,.fbtn.active:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
-.fbtn b{font-size:.7rem;line-height:1;padding:1.5px 5px;border-radius:999px;background:rgba(255,255,255,.26)}
+.sbtn{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;white-space:nowrap;font-weight:600;font-size:.82rem;position:relative;flex-shrink:0}
+.sbtn.active,.sbtn.active:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sbtn b{font-size:.7rem;line-height:1;padding:1.5px 5px;border-radius:999px;background:rgba(255,255,255,.26)}
 .split-btn{font-size:.78rem;font-weight:700;padding:4px 9px;border-radius:999px;display:none;align-items:center;gap:4px;white-space:nowrap}
 .split-btn.active{background:rgba(var(--accent-rgb),.14);border-color:var(--accent);color:var(--accent)}
 
@@ -78,10 +77,6 @@ header h1::after{content:' ▾';font-size:.78rem;color:var(--muted)}
 .views button{border:none;border-radius:0;padding:5px 10px;font-size:.84rem;font-weight:600;white-space:nowrap;background:transparent;color:var(--muted)}
 .views button:hover{background:var(--hover);color:var(--text)}
 .views button.active,.views button.active:hover{background:var(--accent);color:#fff}
-
-.search{display:flex;gap:6px;align-items:center}
-.search input{width:170px;min-width:0;padding:5px 9px;font-size:.88rem}
-.search button{flex-shrink:0;padding:5px 10px;font-size:.85rem}
 
 .yearrow{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 10px}
 .yearrow b{font-size:1.25rem;min-width:60px;text-align:center}
@@ -122,16 +117,105 @@ input,textarea,select{font:inherit;border:1px solid var(--line);border-radius:8p
 .drawer-foot a:hover{text-decoration:underline}
 
 .errbox{margin:8px auto;max-width:1200px;padding:10px 14px;border-radius:10px;background:var(--err-bg);color:var(--err-text);font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:7px 12px;max-width:1200px;margin:0 auto;width:100%;flex-shrink:0}
-body.month-lock .chips{max-width:none;border-bottom:1px solid var(--line);background:var(--card)}
-.chip{display:flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;border:1px solid var(--c);background:var(--surface-card);font-size:.84rem;white-space:nowrap;transition:opacity .12s,background .12s;flex-shrink:0}
-.chip i{width:9px;height:9px;border-radius:50%;background:var(--c);display:inline-block}
-.chip b{font-weight:700}
-.chip.on,.chip.on:hover{background:var(--c);color:var(--t);font-weight:600}
-.chip.on:hover{filter:brightness(1.06)}
-.chip.on i{background:currentColor;opacity:.85}
-.chip.dim{opacity:.48}
-.chip.all{border-color:var(--line);color:var(--muted)}
+.fbanner{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 12px;background:rgba(var(--accent-rgb),.11);border-bottom:1px solid rgba(var(--accent-rgb),.32);flex-shrink:0;font-size:.84rem}
+.fb-pills{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0}
+.fb-lbl{font-size:.78rem;font-weight:700;color:var(--muted)}
+.fb-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.fb-acts{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.fb-acts button{padding:3px 9px;font-size:.78rem;font-weight:600;border-radius:7px}
+.fb-acts .fb-clear{color:var(--danger);border-color:var(--danger-line)}
+
+/* Unified Search & Filter Modal + Quick Stats */
+.modal.modal-wide{max-width:640px}
+.sf-input-wrap{position:relative;display:flex;align-items:center}
+.sf-icon{position:absolute;left:11px;color:var(--muted);pointer-events:none;display:inline-flex}
+.sf-input-wrap input{padding:9px 36px 9px 34px;border-radius:11px;font-size:max(1rem,15px)}
+.sf-clear{position:absolute;right:6px;width:28px;height:28px;padding:0;border:none;background:transparent;border-radius:50%;color:var(--muted);font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.sf-clear:hover{background:var(--hover);color:var(--text)}
+.sf-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 8px}
+.sf-sec-title{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.sf-sec-sub{font-size:.84rem;font-weight:600;margin-top:1px}
+.sf-toggle-all{padding:4px 9px;font-size:.8rem;font-weight:600;border-radius:8px;flex-shrink:0}
+.sf-list{display:flex;flex-direction:column;gap:6px}
+.sf-post-sep{padding-top:7px;margin-top:2px;border-top:1px dashed var(--line)}
+.sf-row{position:relative;width:100%;min-height:44px;padding:8px 11px;border-radius:11px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;overflow:hidden}
+.sf-row:hover{background:var(--card-hover)}
+.sf-row.on{background:rgba(var(--accent-rgb),.10)}
+.sf-bar{position:absolute;inset:0 auto 0 0;opacity:.14;pointer-events:none;transition:width .15s}
+.sf-row-l{position:relative;display:flex;align-items:center;gap:9px;min-width:0}
+.sf-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+.sf-name{font-weight:600;font-size:.94rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sf-note{font-size:.78rem;color:var(--muted);flex-shrink:0}
+.sf-row-r{position:relative;display:flex;align-items:center;gap:9px;flex-shrink:0}
+.sf-cnt{font-size:.78rem;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 8px;border-radius:999px;background:var(--surface-card);border:1px solid var(--line);color:var(--text)}
+.sf-cnt.zero{color:var(--muted)}
+.sf-chk{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--muted);display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;color:transparent;transition:background .12s,border-color .12s}
+.sf-actions{display:flex;gap:8px;margin-top:14px}
+.sf-actions .sf-go{flex:1;min-height:42px;font-weight:700}
+.sf-actions #sf_reset{min-height:42px;font-weight:600}
+.sf-stats-btn{width:100%;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--summary-bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
+.sf-stats-btn:hover{background:var(--card-hover)}
+.sf-stats-l{display:flex;align-items:center;gap:10px;min-width:0}
+.sf-stats-ico{width:34px;height:34px;border-radius:9px;background:rgba(var(--accent-rgb),.14);display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0}
+.sf-stats-t{min-width:0}
+.sf-stats-t b{display:block;font-size:.93rem;line-height:1.25}
+.sf-stats-t span{display:block;font-size:.78rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sf-stats-arr{font-size:1.2rem;font-weight:700;color:var(--muted);flex-shrink:0}
+
+.st-presets{display:flex;flex-wrap:wrap;gap:6px}
+.st-pill{padding:4px 10px;border-radius:999px;font-size:.82rem;font-weight:600;background:var(--surface-card)}
+.st-pill.on,.st-pill.on:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.st-custom-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.st-custom-dates label{margin:0;font-size:.8rem;color:var(--muted)}
+.st-custom-dates input{margin-top:3px;padding:5px 8px;font-size:.86rem}
+.st-proc-pills{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.st-proc-pills::-webkit-scrollbar{display:none}
+.st-proc-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:.82rem;font-weight:600;white-space:nowrap;flex-shrink:0}
+.st-proc-pill i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.st-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.st-kpi{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 10px;min-width:0}
+.st-kpi-k{font-size:.78rem;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-kpi-v{font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-kpi-v small{font-size:.78rem;font-weight:600}
+.st-kpi-sub{font-size:.76rem;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:10px}
+.st-chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.st-chart-head b{display:block;font-size:.94rem}
+.st-chart-head span{display:block;font-size:.78rem;color:var(--muted)}
+.st-seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg);flex-shrink:0}
+.st-seg button{border:none;border-radius:0;padding:4px 10px;font-size:.8rem;font-weight:600;background:transparent;color:var(--muted)}
+.st-seg button.on,.st-seg button.on:hover{background:var(--accent);color:#fff}
+.st-bars-scroll{display:flex;align-items:flex-end;gap:5px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.st-bar-col{flex:1 0 28px;min-width:28px;border:none;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.st-bars-scroll.week-mode .st-bar-col{flex:0 0 36px;min-width:36px}
+.st-bar-col:hover{background:transparent}
+.st-bar-track{width:100%;height:132px;border-radius:8px;padding:4px 3px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;transition:background .12s}
+.st-bar-col:hover .st-bar-track{background:rgba(var(--accent-rgb),.08)}
+.st-bar-col.sel .st-bar-track{background:rgba(var(--accent-rgb),.15);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.st-bar-val{font-size:.76rem;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:3px;white-space:nowrap;flex-shrink:0}
+.st-bar-area{flex:1;width:100%;min-height:0;display:flex;align-items:flex-end;justify-content:center}
+.st-bar-fill{width:100%;max-width:24px;border-radius:5px 5px 0 0;transition:height .15s}
+.st-bar-lbl{font-size:.76rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.st-bar-col.sel .st-bar-lbl{color:var(--text)}
+.st-inspector{background:var(--surface-card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-top:8px}
+.st-insp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.84rem;margin-bottom:6px}
+.st-insp-pills{display:flex;flex-wrap:wrap;gap:5px}
+.st-insp-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:.78rem;font-weight:600}
+.st-bd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.st-bd-head b{font-size:.94rem}
+.st-bd-head span{font-size:.78rem;color:var(--muted)}
+.st-bd-list{display:flex;flex-direction:column;gap:5px}
+.st-bd-row{width:100%;text-align:left;border:none;background:transparent;padding:5px 6px;border-radius:8px}
+.st-bd-row:hover{background:var(--hover)}
+.st-bd-row.on{background:rgba(var(--accent-rgb),.13)}
+.st-bd-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.84rem;margin-bottom:4px}
+.st-bd-name{display:flex;align-items:center;gap:6px;font-weight:600;min-width:0}
+.st-bd-name i{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.st-bd-cnt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st-bd-cnt small{font-weight:400;color:var(--muted)}
+.st-bd-track{width:100%;height:7px;border-radius:999px;background:var(--line-soft);overflow:hidden}
+.st-bd-fill{height:100%;border-radius:999px}
+.st-post-row{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;font-size:.82rem;color:var(--muted)}
 
 .wrap{padding:10px 12px 24px;max-width:1200px;margin:0 auto;width:100%;touch-action:pan-y;overscroll-behavior-x:contain}
 body.month-lock .wrap{flex:1;min-height:0;max-width:none;padding:0;display:flex;flex-direction:row;overflow:hidden}
@@ -255,20 +339,13 @@ label{display:block;font-weight:600;font-size:.93rem;margin:10px 0 4px}
 hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 
 /* Responsive Breakpoints:
-   - > 1080px: Desktop (inline search, prev/next buttons, hairline vertical borders)
+   - > 1080px: Desktop (prev/next buttons, hairline vertical borders)
    - 740..1080px: iPhone Duo 7.6" unfolded landscape (1-row header + views + 2-column Master-Detail)
-   - <= 1080px: Touch/mobile/Duo (hide inline search behind 🔍, Teamup borderless columns, scrollable chips)
-   - <= 739px: Smartphones & iPhone Duo portrait (hide views into ☰ drawer, compact icon filter) */
-#searchToggleBtn{display:none}
+   - <= 1080px: Touch/mobile/Duo (Teamup borderless columns)
+   - <= 739px: Smartphones & iPhone Duo portrait (hide views into ☰ drawer, compact icon search/filter) */
 @media (max-width:1080px){
   header{min-height:calc(46px + env(safe-area-inset-top))}
   .h-row{min-height:46px}
-  #searchToggleBtn{display:inline-flex}
-  .search{display:none;width:100%;padding:6px 0 8px;border-top:1px solid var(--line)}
-  .search.open{display:flex}
-  .search input{flex:1;width:100%;font-size:max(1rem,16px)}
-  .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 10px}
-  .chips::-webkit-scrollbar{display:none}
   .cell{border-right:none;padding:2px 1.5px;gap:1.5px}
   .top{padding:0 2px;height:1.3em}
   .dnum{font-size:.78rem;width:1.5em;height:1.5em}
@@ -281,8 +358,12 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 @media (max-width:739px){
   .h-nav-btn{display:none}
   .views{display:none}
-  .fbtn span{display:none}
-  .fbtn{padding:6px 8px}
+  .sbtn-lbl{display:none}
+  .sbtn{width:34px;height:34px;padding:0;justify-content:center}
+  .sbtn b{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;background:#fff;color:#111;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+  .st-kpis{gap:6px}
+  .st-kpi{padding:8px}
+  .st-kpi-v{font-size:1.12rem}
   .week{grid-template-columns:1fr}
   .daycol{min-height:0}
   .row2{grid-template-columns:1fr}
@@ -332,16 +413,9 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
     </div>
     <div class="h-right">
       <button id="todayBtn" class="today-btn" type="button">Hôm nay</button>
-      <button id="searchToggleBtn" class="icon-btn" type="button" title="Tìm tên / SĐT" aria-label="Tìm kiếm">
+      <button id="searchToggleBtn" class="sbtn" type="button" title="Tìm kiếm, lọc thủ thuật &amp; thống kê nhanh" aria-label="Tìm kiếm và lọc">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
-      </button>
-      <div class="search" id="searchBar">
-        <input id="q" placeholder="Tìm tên / SĐT">
-        <button id="searchBtn" type="button">Tìm</button>
-      </div>
-      <button id="filterBtn" class="fbtn" type="button" title="Hiện / ẩn thống kê &amp; lọc theo thủ thuật" aria-expanded="false">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-        <span>Lọc</span><b id="filterCnt" hidden></b>
+        <span class="sbtn-lbl">Tìm &amp; Lọc</span><b id="filterCnt" hidden></b>
       </button>
       <button id="splitBtn" class="split-btn" type="button" title="Bật / tắt cột chi tiết bên phải">◫ 2 cột</button>
       <button id="vsplitBtn" class="split-btn" type="button" title="Chia trên / dưới">⬓ Chia đôi</button>
@@ -383,7 +457,7 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
   </aside>
 </div>
 
-<div class="chips" id="chips" hidden></div>
+<div class="fbanner" id="filterBanner" hidden></div>
 <div class="wrap" id="main"></div>
 
 <div class="overlay" id="ov"><div class="modal" id="modal"></div></div>
@@ -409,14 +483,16 @@ const NOTE_TAG = 'ghi chú';
 const POSTPONED_TAG = 'hoãn';
 const S = {
   view: 'month', cur: new Date(), data: {},
-  init: { doctors: [], procedures: [] }, procMap: {}, procRank: {}, doctor: '', selected: new Set(), filterOpen: false,
+  init: { doctors: [], procedures: [] }, procMap: {}, procRank: {}, doctor: '', selected: new Set(),
   loadedFrom: '', loadedTo: '', lastSync: 0,
   theme: 'light', font: 14,
   selectedDay: '', sideDetailId: '',
   duoSplit: true, deskSplit: false, duoVSplit: false,
-  searchOpen: false, drawerOpen: false, lastSwipeAt: 0, pillCap: null
+  drawerOpen: false, lastSwipeAt: 0, pillCap: null,
+  searchQuery: '',
+  stats: { preset: '12m', from: '', to: '', gran: 'month', proc: 'ALL', selectedBucket: '', cache: {} }
 };
-let pending = [], loadSeq = 0, lastLayout = '';
+let pending = [], loadSeq = 0, statsSeq = 0, lastLayout = '';
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, '0');
 const key = (y, m, d) => `${y}-${pad(m)}-${pad(d)}`;
@@ -465,7 +541,7 @@ async function call(fn, ...args) {
 }
 function logout(msg) {
   setStore('lhct_token', ''); setStore(CACHE_KEY, '');
-  S.token = ''; S.data = {}; S.loadedFrom = ''; S.loadedTo = '';
+  S.token = ''; S.data = {}; S.loadedFrom = ''; S.loadedTo = ''; S.stats.cache = {};
   closeDrawer();
   showLogin(msg || '');
 }
@@ -629,22 +705,9 @@ async function start() {
   $('prevBtn').onclick = () => shift(-1);
   $('nextBtn').onclick = () => shift(1);
   $('todayBtn').onclick = () => { S.cur = new Date(); S.selectedDay = kOf(S.cur); S.sideDetailId = ''; load(); };
-  $('refreshBtn').onclick = () => { closeDrawer(); load(true, true); };
+  $('refreshBtn').onclick = () => { closeDrawer(); S.stats.cache = {}; load(true, true); };
   document.querySelectorAll('#views button, #drawerViews button').forEach(b => b.onclick = () => { closeDrawer(); setView(b.dataset.v); });
-  $('searchBtn').onclick = doSearch;
-  $('searchToggleBtn').onclick = () => {
-    S.searchOpen = !S.searchOpen;
-    S.pillCap = null;
-    if ($('searchBar')) $('searchBar').classList.toggle('open', S.searchOpen);
-    if (S.searchOpen && $('q')) $('q').focus();
-    if (S.view === 'month') renderMonth();
-  };
-  $('filterBtn').onclick = () => {
-    S.filterOpen = !S.filterOpen;
-    S.pillCap = null;
-    renderChips();
-    if (S.view === 'month') renderMonth();
-  };
+  $('searchToggleBtn').onclick = () => openSearchModal();
   $('splitBtn').onclick = () => {
     const w = window.innerWidth;
     if (w > 1080) { S.deskSplit = !S.deskSplit; setStore('lhct_desk_split', S.deskSplit ? '1' : '0'); }
@@ -660,7 +723,6 @@ async function start() {
   };
   $('titleWrap').onclick = openJump;
   if (!S.navBound) { S.navBound = true; bindNav(); }
-  $('q').onkeydown = e => { if (e.key === 'Enter') doSearch(); };
   $('ov').onclick = e => { if (e.target.id === 'ov' && !$('loginBox')) closeModal(); };
   const eb = $('errBox'); if (eb) eb.remove();
 
@@ -808,7 +870,7 @@ function render() {
   document.body.classList.toggle('month-lock', S.view === 'month');
   lastLayout = layoutMode();
   syncSplitButtons();
-  renderChips();
+  renderFilterUI();
   ({ month: renderMonth, week: renderWeek, day: renderDay, list: renderList })[S.view]();
   if (S.view !== 'month') {
     $('main').className = 'wrap';
@@ -825,46 +887,40 @@ function render() {
   }
 }
 
-function renderChips() {
+function renderFilterUI() {
   const hasSel = S.selected.size > 0;
-  const fb = $('filterBtn'), fc = $('filterCnt'), chipsEl = $('chips');
-  if (fb) {
-    fb.classList.toggle('open', S.filterOpen);
-    fb.classList.toggle('active', hasSel);
-    fb.setAttribute('aria-expanded', String(S.filterOpen));
-  }
+  const sb = $('searchToggleBtn'), fc = $('filterCnt'), fb = $('filterBanner');
+  if (sb) sb.classList.toggle('active', hasSel);
   if (fc) {
     fc.hidden = !hasSel;
     fc.textContent = hasSel ? String(S.selected.size) : '';
   }
-  chipsEl.hidden = !S.filterOpen;
-  if (!S.filterOpen) return;
+  if (!fb) return;
+  fb.hidden = !hasSel;
+  if (!hasSel) { fb.innerHTML = ''; return; }
 
   const [s, e] = rangeOf();
   const ks = kOf(s), ke = kOf(e);
-  const cnt = {};
+  let matchCnt = 0;
   Object.keys(S.data).forEach(k => {
-    if (k < ks || k > ke) return;
-    S.data[k].forEach(c => procsOf(c).forEach(p => {
-      if (!isNoteTag(p)) cnt[p] = (cnt[p] || 0) + 1;
-    }));
+    if (k >= ks && k <= ke) matchCnt += visible(S.data[k]).length;
   });
-  chipsEl.innerHTML = (S.init.procedures || []).map(p => {
-    const on = S.selected.has(p.name);
-    const cls = on ? 'on' : (hasSel ? 'dim' : '');
-    const showCnt = !isNoteTag(p.name) && cnt[p.name];
-    return `<button class="chip ${cls}" data-p="${esc(p.name)}" style="--c:${p.color};--t:${textOn(p.color)}" title="${on ? 'Bấm để bỏ chọn' : 'Bấm để lọc theo mục này'}"><i></i>${esc(p.name)}${showCnt ? ` <b>${cnt[p.name]}</b>` : ''}</button>`;
-  }).join('') + (hasSel ? '<button class="chip all" id="clearFilter">✕ Bỏ chọn tất cả</button>' : '');
-  chipsEl.querySelectorAll('.chip[data-p]').forEach(b => b.onclick = () => {
-    const p = b.dataset.p;
-    S.selected.has(p) ? S.selected.delete(p) : S.selected.add(p);
-    setStore('lhct_selected', JSON.stringify([...S.selected]));
-    render();
-  });
-  if ($('clearFilter')) $('clearFilter').onclick = () => {
+  const pills = [...S.selected].map(p => {
+    const bg = colorOf(p);
+    return `<span class="fb-pill" style="background:${bg};color:${textOn(bg)}">${esc(p)}</span>`;
+  }).join('');
+  fb.innerHTML = `<div class="fb-pills"><span class="fb-lbl">Đang lọc:</span>${pills}<span class="fb-lbl">(${matchCnt} mục)</span></div>
+    <div class="fb-acts">
+      <button type="button" id="fb_edit">Sửa</button>
+      <button type="button" class="fb-clear" id="fb_clear">✕ Bỏ lọc</button>
+    </div>`;
+  $('fb_edit').onclick = () => openSearchModal();
+  $('fb_clear').onclick = () => {
     S.selected.clear();
     setStore('lhct_selected', '[]');
+    S.pillCap = null;
     render();
+    toast('Đã bỏ lọc thủ thuật', 1800);
   };
 }
 
@@ -886,7 +942,7 @@ function card(c, k, full) {
 function pillCapKey(weeks) {
   const w = typeof window !== 'undefined' ? window.innerWidth : 1200;
   const h = typeof window !== 'undefined' ? window.innerHeight : 800;
-  return `${weeks}|${S.font}|${layoutMode()}|${S.filterOpen ? 1 : 0}|${S.searchOpen ? 1 : 0}|${w}x${h}`;
+  return `${weeks}|${S.font}|${layoutMode()}|${S.selected.size > 0 ? 1 : 0}|${w}x${h}`;
 }
 
 function fitMonthPills(capKey) {
@@ -1292,7 +1348,7 @@ function bindNav() {
     if (!e.touches || e.touches.length !== 1) return;
     if (S.drawerOpen || $('ov').classList.contains('show')) return;
     const el = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
-    if (el && el.closest && el.closest('.side-panel, .chips, .fab, input, textarea, select')) return;
+    if (el && el.closest && el.closest('.side-panel, .fbanner, .fab, input, textarea, select')) return;
     const t = e.touches[0];
     sx = lx = t.clientX; sy = ly = t.clientY; st = Date.now(); swiping = true;
     dragEl = mainEl.querySelector('.cal-pane') || mainEl.firstElementChild;
@@ -1354,7 +1410,7 @@ function bindNav() {
 }
 
 function showModal() { $('ov').classList.add('show'); $('ov').scrollTop = 0; document.body.classList.add('modal-open'); }
-function closeModal() { $('ov').classList.remove('show'); document.body.classList.remove('modal-open'); pending = []; }
+function closeModal() { $('ov').classList.remove('show'); $('modal').classList.remove('modal-wide'); document.body.classList.remove('modal-open'); pending = []; }
 
 async function onFiles(e) {
   const files = Array.from(e.target.files); e.target.value = '';
@@ -1408,6 +1464,7 @@ async function save(c) {
   loading(true);
   try {
     const r = await call('saveCase', data);
+    S.stats.cache = {};
     if (r && r.item) { upsertLocal(r.item); render(); }
     else { await load(true, false); }
     closeModal();
@@ -1427,6 +1484,7 @@ async function cancelCase(c) {
   loading(true);
   try {
     const r = await call('cancelCase', c.id);
+    S.stats.cache = {};
     removeLocal(c.id);
     render();
     closeModal();
@@ -1440,23 +1498,554 @@ async function cancelCase(c) {
   finally { loading(false); }
 }
 
-async function doSearch() {
-  const q = $('q').value.trim();
-  if (q.length < 2) return toast('Nhập ít nhất 2 ký tự');
-  loading(true);
-  try {
-    const rs = await call('searchCases', q);
-    $('modal').innerHTML = `<h2>Kết quả cho “${esc(q)}” (${rs.length})</h2>
-      ${rs.length ? rs.map((c, i) => `<div data-i="${i}" class="res">${card({ ...c, doctor: [fmtVN(c.date), c.doctor].filter(Boolean).join(' · ') }, c.date, false)}</div>`).join('') : '<div class="empty">Không tìm thấy.</div>'}
-      <div class="actions"><button id="b_close">Đóng</button></div>`;
-    $('modal').querySelectorAll('.res').forEach(el => el.onclick = () => {
-      const c = rs[+el.dataset.i]; S.cur = fromK(c.date); S.selectedDay = c.date; closeModal();
-      S.view = 'day'; setView('day');
+function scopeLabelForRange(s, e) {
+  const f = d => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
+  if (S.view === 'month') return `Tháng ${S.cur.getMonth() + 1}/${S.cur.getFullYear()}`;
+  if (S.view === 'day') return fmtVN(kOf(s));
+  if (S.view === 'week') return `Tuần ${f(s)} – ${f(e)}`;
+  return `30 ngày (${f(s)} – ${f(e)})`;
+}
+
+function searchBtnLabel(q, selCount) {
+  const qt = String(q || '').trim();
+  if (qt && selCount > 0) return `Tìm trong ${selCount} thủ thuật`;
+  if (qt) return 'Tìm bệnh nhân';
+  if (selCount > 0) return `Lọc lịch (${selCount} thủ thuật)`;
+  if (S.selected.size > 0) return 'Hiện tất cả lịch';
+  return 'Tìm';
+}
+
+function openSearchModal(opts) {
+  $('modal').classList.remove('modal-wide');
+  let draftQuery = opts && opts.query !== undefined ? opts.query : S.searchQuery;
+  const draftProcs = new Set(opts && opts.procs ? opts.procs : S.selected);
+
+  const [s, e] = rangeOf();
+  const ks = kOf(s), ke = kOf(e);
+  const scopeCases = [];
+  const cnt = {};
+  Object.keys(S.data).forEach(k => {
+    if (k < ks || k > ke) return;
+    (S.data[k] || []).forEach(c => {
+      scopeCases.push(c);
+      procsOf(c).forEach(p => {
+        if (!isNoteTag(p)) cnt[p] = (cnt[p] || 0) + 1;
+      });
     });
-    $('b_close').onclick = closeModal;
-    showModal();
-  } catch (e) { toast('Lỗi tìm kiếm: ' + e.message, 6000); }
-  finally { loading(false); }
+  });
+  const totalReal = countCases(scopeCases);
+  const procs = S.init.procedures || [];
+  const maxCnt = Math.max(1, ...procs.map(p => (isNoteTag(p.name) ? 0 : (cnt[p.name] || 0))));
+  const scopeLabel = scopeLabelForRange(s, e);
+
+  const renderChecklist = () => {
+    const normalProcs = procs.filter(p => !isPostponedTag(p.name));
+    const postProcs = procs.filter(p => isPostponedTag(p.name));
+    const rowHtml = (p, isPost) => {
+      const on = draftProcs.has(p.name);
+      const isNote = isNoteTag(p.name);
+      const cVal = isNote ? 0 : (cnt[p.name] || 0);
+      const barW = cVal > 0 ? Math.max(8, Math.round((cVal / maxCnt) * 100)) : 0;
+      const borderCol = on ? p.color : 'var(--line)';
+      return `<button type="button" class="sf-row ${on ? 'on' : ''}" data-p="${esc(p.name)}" style="border-color:${borderCol}">
+        <span class="sf-bar" style="width:${barW}%;background:${p.color}"></span>
+        <span class="sf-row-l">
+          <span class="sf-dot" style="background:${p.color}"></span>
+          <span class="sf-name">${esc(p.name)}</span>
+          ${isPost ? '<span class="sf-note">(không tính tổng)</span>' : ''}
+        </span>
+        <span class="sf-row-r">
+          ${isNote ? '' : `<span class="sf-cnt ${cVal ? '' : 'zero'}">${cVal} ca</span>`}
+          <span class="sf-chk" style="${on ? `background:${p.color};border-color:${p.color};color:${textOn(p.color)}` : ''}">✓</span>
+        </span>
+      </button>`;
+    };
+    const listEl = $('sf_list');
+    if (listEl) {
+      listEl.innerHTML = normalProcs.map(p => rowHtml(p, false)).join('') +
+        (postProcs.length ? `<div class="sf-post-sep">${postProcs.map(p => rowHtml(p, true)).join('')}</div>` : '');
+      listEl.querySelectorAll('.sf-row').forEach(btn => btn.onclick = () => {
+        const p = btn.dataset.p;
+        draftProcs.has(p) ? draftProcs.delete(p) : draftProcs.add(p);
+        renderChecklist();
+        syncControls();
+      });
+    }
+  };
+
+  const syncControls = () => {
+    const qEl = $('sf_q'), clr = $('sf_q_clear'), go = $('sf_go'), tog = $('sf_toggle_all');
+    const qVal = qEl ? qEl.value : draftQuery;
+    if (clr) clr.hidden = !qVal.trim();
+    if (go) go.textContent = searchBtnLabel(qVal, draftProcs.size);
+    if (tog) tog.textContent = draftProcs.size > 0 ? `Bỏ chọn (${draftProcs.size})` : 'Chọn tất cả';
+  };
+
+  $('modal').innerHTML = `<div class="mhead">
+      <h2>Tìm kiếm &amp; Lọc</h2>
+      <button type="button" class="mclose" id="m_x" title="Đóng" aria-label="Đóng">✕</button>
+    </div>
+    <div class="sf-input-wrap">
+      <span class="sf-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg></span>
+      <input id="sf_q" type="text" value="${esc(draftQuery)}" placeholder="Nhập tên bệnh nhân hoặc SĐT...">
+      <button type="button" class="sf-clear" id="sf_q_clear" title="Xóa từ khóa" aria-label="Xóa từ khóa" hidden>✕</button>
+    </div>
+    <div class="hint">Để trống ô này nếu chỉ muốn lọc lịch theo thủ thuật bên dưới.</div>
+    <div class="sf-sec-head">
+      <div>
+        <div class="sf-sec-title">Thủ thuật · ${esc(scopeLabel)}</div>
+        <div class="sf-sec-sub">${totalReal} ca thực làm</div>
+      </div>
+      <button type="button" class="sf-toggle-all" id="sf_toggle_all"></button>
+    </div>
+    <div class="sf-list" id="sf_list"></div>
+    <div class="sf-actions">
+      <button type="button" id="sf_reset">Đặt lại</button>
+      <button type="button" class="primary sf-go" id="sf_go"></button>
+    </div>
+    <button type="button" class="sf-stats-btn" id="sf_stats">
+      <span class="sf-stats-l">
+        <span class="sf-stats-ico" aria-hidden="true">📊</span>
+        <span class="sf-stats-t">
+          <b>Thống kê nhanh</b>
+          <span>Xem tổng số ca &amp; từng thủ thuật theo tháng / tuần</span>
+        </span>
+      </span>
+      <span class="sf-stats-arr" aria-hidden="true">›</span>
+    </button>`;
+
+  $('m_x').onclick = closeModal;
+  $('sf_q').oninput = e => { draftQuery = e.target.value; syncControls(); };
+  $('sf_q').onkeydown = e => { if (e.key === 'Enter') runSearchOrFilter($('sf_q').value, draftProcs); };
+  $('sf_q_clear').onclick = () => {
+    draftQuery = '';
+    $('sf_q').value = '';
+    syncControls();
+    $('sf_q').focus();
+  };
+  $('sf_toggle_all').onclick = () => {
+    if (draftProcs.size > 0) draftProcs.clear();
+    else procs.forEach(p => draftProcs.add(p.name));
+    renderChecklist();
+    syncControls();
+  };
+  $('sf_reset').onclick = () => {
+    draftQuery = '';
+    $('sf_q').value = '';
+    draftProcs.clear();
+    renderChecklist();
+    syncControls();
+  };
+  $('sf_go').onclick = () => runSearchOrFilter($('sf_q').value, draftProcs);
+  $('sf_stats').onclick = () => {
+    S.searchQuery = $('sf_q').value;
+    openQuickStats();
+  };
+
+  renderChecklist();
+  syncControls();
+  showModal();
+}
+
+async function runSearchOrFilter(rawQuery, draftProcs) {
+  const q = String(rawQuery || '').trim();
+  S.searchQuery = q;
+  if (q.length > 0) {
+    if (q.length < 2) return toast('Nhập ít nhất 2 ký tự để tìm tên / SĐT');
+    loading(true);
+    try {
+      const raw = await call('searchCases', q);
+      const rs = draftProcs.size > 0
+        ? (raw || []).filter(c => procsOf(c).some(p => draftProcs.has(p)))
+        : (raw || []);
+      renderSearchResults(q, draftProcs, rs);
+    } catch (e) { toast('Lỗi tìm kiếm: ' + e.message, 6000); }
+    finally { loading(false); }
+    return;
+  }
+
+  S.selected = new Set(draftProcs);
+  setStore('lhct_selected', JSON.stringify([...S.selected]));
+  S.pillCap = null;
+  closeModal();
+  render();
+  toast(S.selected.size ? `Đang lọc ${S.selected.size} thủ thuật ✓` : 'Đã hiện tất cả thủ thuật', 2000);
+}
+
+function renderSearchResults(q, draftProcs, rs) {
+  $('modal').classList.remove('modal-wide');
+  const selArr = [...draftProcs];
+  const procTags = selArr.length
+    ? ' · ' + selArr.map(p => {
+        const bg = colorOf(p);
+        return `<span class="fb-pill" style="background:${bg};color:${textOn(bg)}">${esc(p)}</span>`;
+      }).join(' ')
+    : '';
+  $('modal').innerHTML = `<div class="mhead">
+      <div class="mhead-left">
+        <button type="button" class="mback" id="res_back">‹ Tìm lại</button>
+        <h2>Kết quả (${rs.length})</h2>
+      </div>
+      <button type="button" class="mclose" id="m_x" title="Đóng" aria-label="Đóng">✕</button>
+    </div>
+    <div class="hint" style="margin:0 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:5px">
+      <span>Từ khóa: <b>“${esc(q)}”</b></span>${procTags}
+    </div>
+    ${rs.length ? rs.map((c, i) => `<div data-i="${i}" class="res">${card({ ...c, doctor: [fmtVN(c.date), c.doctor].filter(Boolean).join(' · ') }, c.date, false)}</div>`).join('') : '<div class="empty">Không tìm thấy ca phù hợp.</div>'}
+    <div class="actions"><button type="button" id="b_close">Đóng</button></div>`;
+  $('m_x').onclick = closeModal;
+  $('b_close').onclick = closeModal;
+  $('res_back').onclick = () => openSearchModal({ query: q, procs: draftProcs });
+  $('modal').querySelectorAll('.res').forEach(el => el.onclick = () => {
+    const c = rs[+el.dataset.i];
+    S.cur = fromK(c.date); S.selectedDay = c.date; S.sideDetailId = '';
+    closeModal();
+    setView('day');
+  });
+  showModal();
+}
+
+function getStatsBounds() {
+  const now = new Date();
+  const y = now.getFullYear(), m = now.getMonth();
+  const curEnd = kOf(new Date(y, m + 1, 0));
+  switch (S.stats.preset) {
+    case '1m': return [key(y, m + 1, 1), curEnd];
+    case '3m': return [kOf(new Date(y, m - 2, 1)), curEnd];
+    case '6m': return [kOf(new Date(y, m - 5, 1)), curEnd];
+    case '12m': return [kOf(new Date(y, m - 11, 1)), curEnd];
+    case 'year': return [`${y}-01-01`, `${y}-12-31`];
+    case 'custom': return [S.stats.from || `${y}-01-01`, S.stats.to || curEnd];
+    default: return [kOf(new Date(y, m - 11, 1)), curEnd];
+  }
+}
+
+function cachedStatsData(fromStr, toStr) {
+  if (S.loadedFrom && fromStr >= S.loadedFrom && toStr <= S.loadedTo) return S.data;
+  const ck = fromStr + '|' + toStr;
+  return S.stats.cache[ck] || null;
+}
+
+async function ensureStatsData(fromStr, toStr) {
+  const hit = cachedStatsData(fromStr, toStr);
+  if (hit) return hit;
+  const ck = fromStr + '|' + toStr;
+  const d = await call('getRange', fromStr, toStr);
+  S.stats.cache[ck] = d || {};
+  return S.stats.cache[ck];
+}
+
+function isoWeekInfo(dateStr) {
+  const d = fromKeyStats(dateStr);
+  const tmp = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const dayNum = tmp.getUTCDay() || 7;
+  tmp.setUTCDate(tmp.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(tmp.getUTCFullYear(), 0, 1));
+  const w = Math.ceil((((tmp - yearStart) / 86400000) + 1) / 7);
+  const wy = tmp.getUTCFullYear();
+  return { key: `${wy}-W${pad(w)}`, label: `W${w}`, fullLabel: `Tuần ${w}/${wy}` };
+}
+
+function fromKeyStats(k) {
+  const [y, m, d] = k.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+function enumerateStatsBuckets(fromStr, toStr, gran) {
+  const buckets = [];
+  const start = fromKeyStats(fromStr);
+  const end = fromKeyStats(toStr);
+  if (isNaN(start) || isNaN(end) || start > end) return buckets;
+
+  if (gran === 'month') {
+    let y = start.getFullYear(), m = start.getMonth();
+    const ey = end.getFullYear(), em = end.getMonth();
+    const multiYear = y !== ey;
+    while (y < ey || (y === ey && m <= em)) {
+      const mm = m + 1;
+      buckets.push({
+        key: `${y}-${pad(mm)}`,
+        label: multiYear ? `T${mm}/${String(y).slice(2)}` : `T${mm}`,
+        fullLabel: `Tháng ${mm}/${y}`
+      });
+      m++;
+      if (m > 11) { m = 0; y++; }
+    }
+  } else {
+    const seen = new Set();
+    for (let d = new Date(start); d <= end; d = addDays(d, 1)) {
+      const w = isoWeekInfo(kOf(d));
+      if (!seen.has(w.key)) { seen.add(w.key); buckets.push(w); }
+    }
+  }
+  return buckets;
+}
+
+function computeQuickStats(dataMap, fromStr, toStr) {
+  const inRange = [];
+  Object.keys(dataMap || {}).forEach(k => {
+    if (k < fromStr || k > toStr) return;
+    (dataMap[k] || []).forEach(c => {
+      if (!isNoteOnly(c)) inRange.push({ ...c, date: c.date || k });
+    });
+  });
+
+  const realAll = [];
+  let postponedCount = 0;
+  const procCounts = {};
+  (S.init.procedures || []).forEach(p => { if (!isNoteTag(p.name)) procCounts[p.name] = 0; });
+
+  inRange.forEach(c => {
+    if (isPostponed(c)) {
+      postponedCount++;
+      procCounts[POSTPONED_TAG] = (procCounts[POSTPONED_TAG] || 0) + 1;
+      return;
+    }
+    realAll.push(c);
+    procsOf(c).forEach(p => {
+      if (!isNoteTag(p) && !isPostponedTag(p)) procCounts[p] = (procCounts[p] || 0) + 1;
+    });
+  });
+
+  const matching = S.stats.proc === 'ALL'
+    ? realAll
+    : realAll.filter(c => procsOf(c).includes(S.stats.proc));
+
+  const buckets = enumerateStatsBuckets(fromStr, toStr, S.stats.gran);
+  const bucketMap = {};
+  buckets.forEach(b => { bucketMap[b.key] = { ...b, count: 0, postponed: 0, byProc: {} }; });
+
+  inRange.forEach(c => {
+    const bKey = S.stats.gran === 'month' ? c.date.slice(0, 7) : isoWeekInfo(c.date).key;
+    const b = bucketMap[bKey];
+    if (!b) return;
+    if (isPostponed(c)) { b.postponed++; return; }
+    if (S.stats.proc === 'ALL' || procsOf(c).includes(S.stats.proc)) b.count++;
+    procsOf(c).forEach(p => {
+      if (!isNoteTag(p) && !isPostponedTag(p)) b.byProc[p] = (b.byProc[p] || 0) + 1;
+    });
+  });
+
+  const series = buckets.map(b => bucketMap[b.key]);
+  let peak = series[0] || { key: '', label: '—', fullLabel: '—', count: 0 };
+  series.forEach(b => { if (b.count > peak.count) peak = b; });
+
+  const totalMatching = matching.length;
+  const avg = series.length ? (totalMatching / series.length).toFixed(1) : '0.0';
+  const sharePct = realAll.length ? ((totalMatching / realAll.length) * 100).toFixed(1) : '0.0';
+  if (!S.stats.selectedBucket || !bucketMap[S.stats.selectedBucket]) {
+    S.stats.selectedBucket = peak.key || '';
+  }
+
+  return {
+    totalRealAll: realAll.length,
+    totalMatching,
+    postponedCount,
+    sharePct,
+    peak,
+    avg,
+    series,
+    bucketMap,
+    procCounts
+  };
+}
+
+async function openQuickStats() {
+  $('modal').classList.add('modal-wide');
+  showModal();
+  const [fromStr, toStr] = getStatsBounds();
+  if (!S.stats.from) S.stats.from = fromStr;
+  if (!S.stats.to) S.stats.to = toStr;
+
+  const hit = cachedStatsData(fromStr, toStr);
+  if (hit) {
+    renderQuickStats(hit, fromStr, toStr, false);
+    return;
+  }
+
+  renderQuickStats({}, fromStr, toStr, true);
+  const seq = ++statsSeq;
+  try {
+    const dataMap = await ensureStatsData(fromStr, toStr);
+    if (seq !== statsSeq || !$('ov').classList.contains('show')) return;
+    renderQuickStats(dataMap, fromStr, toStr, false);
+  } catch (err) {
+    if (seq === statsSeq) toast('Lỗi tải dữ liệu thống kê: ' + (err && err.message ? err.message : err), 5000);
+  }
+}
+
+function renderQuickStats(dataMap, fromStr, toStr, isLoading) {
+  const curYear = new Date().getFullYear();
+  const presets = [
+    { id: '1m', label: 'Tháng này' },
+    { id: '3m', label: '3 tháng' },
+    { id: '6m', label: '6 tháng' },
+    { id: '12m', label: '12 tháng qua' },
+    { id: 'year', label: `Năm ${curYear}` },
+    { id: 'custom', label: 'Tùy chọn' }
+  ];
+  const statProcs = (S.init.procedures || []).filter(p => !isNoteTag(p.name) && !isPostponedTag(p.name));
+  if (S.stats.proc !== 'ALL' && !statProcs.some(p => p.name === S.stats.proc)) S.stats.proc = 'ALL';
+  const activeCol = S.stats.proc === 'ALL' ? 'var(--accent)' : colorOf(S.stats.proc);
+
+  let bodyHtml = '';
+  if (isLoading) {
+    bodyHtml = '<div class="empty" style="padding:36px 0">Đang tải dữ liệu thống kê…</div>';
+  } else if (fromStr > toStr) {
+    bodyHtml = '<div class="empty" style="padding:28px 0">Ngày bắt đầu phải nhỏ hơn hoặc bằng ngày kết thúc.</div>';
+  } else {
+    const st = computeQuickStats(dataMap, fromStr, toStr);
+    const maxBar = Math.max(1, ...st.series.map(b => b.count));
+    const selBucket = st.bucketMap[S.stats.selectedBucket] || st.peak;
+    const peakShort = st.peak.key ? st.peak.fullLabel.replace('Tháng ', 'T').replace('Tuần ', 'W') : '—';
+
+    const barsHtml = st.series.map(b => {
+      const hPct = b.count > 0 ? Math.max(6, Math.round((b.count / maxBar) * 100)) : 0;
+      const isPeak = b.count > 0 && b.key === st.peak.key;
+      const isSel = selBucket && b.key === selBucket.key;
+      const fillOp = isPeak ? '1' : (isSel ? '0.92' : '0.7');
+      return `<button type="button" class="st-bar-col ${isSel ? 'sel' : ''}" data-bucket="${esc(b.key)}" title="${esc(b.fullLabel)}: ${b.count} ca">
+        <span class="st-bar-track">
+          <span class="st-bar-val" style="color:${isPeak ? activeCol : 'var(--text)'}">${isPeak ? '★' : ''}${b.count}</span>
+          <span class="st-bar-area"><span class="st-bar-fill" style="height:${hPct}%;background:${activeCol};opacity:${fillOp}"></span></span>
+        </span>
+        <span class="st-bar-lbl">${esc(b.label)}</span>
+      </button>`;
+    }).join('');
+
+    const inspProcs = selBucket
+      ? statProcs.filter(p => (selBucket.byProc[p.name] || 0) > 0)
+          .sort((a, b) => (selBucket.byProc[b.name] || 0) - (selBucket.byProc[a.name] || 0))
+      : [];
+
+    const bdList = statProcs.map(p => ({ ...p, count: st.procCounts[p.name] || 0 }))
+      .sort((a, b) => b.count - a.count);
+    const maxBd = Math.max(1, ...bdList.map(p => p.count));
+
+    bodyHtml = `
+      <div class="st-proc-pills">
+        <button type="button" class="st-proc-pill ${S.stats.proc === 'ALL' ? 'primary' : ''}" data-sp="ALL">Tất cả thủ thuật</button>
+        ${statProcs.map(p => {
+          const on = S.stats.proc === p.name;
+          return `<button type="button" class="st-proc-pill" data-sp="${esc(p.name)}" style="border-color:${p.color};${on ? `background:${p.color};color:${textOn(p.color)}` : ''}">
+            <i style="background:${on ? 'currentColor' : p.color}"></i>${esc(p.name)}
+          </button>`;
+        }).join('')}
+      </div>
+
+      <div class="st-kpis">
+        <div class="st-kpi">
+          <div class="st-kpi-k">${S.stats.proc === 'ALL' ? 'Tổng số ca' : esc(S.stats.proc)}</div>
+          <div class="st-kpi-v" style="color:${S.stats.proc === 'ALL' ? 'var(--text)' : activeCol}">${st.totalMatching} <small>ca</small></div>
+          <div class="st-kpi-sub">${S.stats.proc === 'ALL' ? `Ngoài ra: ${st.postponedCount} Hoãn` : `${st.sharePct}% tổng số ca`}</div>
+        </div>
+        <div class="st-kpi">
+          <div class="st-kpi-k">Cao điểm nhất</div>
+          <div class="st-kpi-v" style="color:${activeCol}">${esc(peakShort)}</div>
+          <div class="st-kpi-sub">${st.peak.count} ca</div>
+        </div>
+        <div class="st-kpi">
+          <div class="st-kpi-k">Trung bình</div>
+          <div class="st-kpi-v">${st.avg}</div>
+          <div class="st-kpi-sub">ca / ${S.stats.gran === 'month' ? 'tháng' : 'tuần'}</div>
+        </div>
+      </div>
+
+      <div class="st-card">
+        <div class="st-chart-head">
+          <div>
+            <b>Số ca theo ${S.stats.gran === 'month' ? 'tháng' : 'tuần'}</b>
+            <span>${S.stats.proc === 'ALL' ? 'Tất cả thủ thuật thực làm' : `Chỉ tính: ${esc(S.stats.proc)}`}</span>
+          </div>
+          <div class="st-seg">
+            <button type="button" class="${S.stats.gran === 'month' ? 'on' : ''}" data-gran="month">Tháng</button>
+            <button type="button" class="${S.stats.gran === 'week' ? 'on' : ''}" data-gran="week">Tuần</button>
+          </div>
+        </div>
+        <div class="st-bars-scroll ${S.stats.gran === 'week' || st.series.length > 14 ? 'week-mode' : ''}">
+          ${barsHtml || '<div class="empty">Không có dữ liệu.</div>'}
+        </div>
+        ${selBucket && selBucket.key ? `<div class="st-inspector">
+          <div class="st-insp-head">
+            <b>${esc(selBucket.fullLabel)}</b>
+            <span style="color:var(--muted)">${selBucket.count} ca${selBucket.postponed ? ` · ${selBucket.postponed} Hoãn` : ''}</span>
+          </div>
+          <div class="st-insp-pills">
+            ${inspProcs.length
+              ? inspProcs.map(p => `<span class="st-insp-pill" style="background:${p.color};color:${textOn(p.color)}">${esc(p.name)} <b>${selBucket.byProc[p.name]}</b></span>`).join('')
+              : '<span style="font-size:.8rem;color:var(--muted)">Không có ca thực làm trong kỳ này.</span>'}
+          </div>
+        </div>` : ''}
+      </div>
+
+      <div class="st-card">
+        <div class="st-bd-head">
+          <b>Phân bổ theo thủ thuật</b>
+          <span>Chạm để lọc biểu đồ</span>
+        </div>
+        <div class="st-bd-list">
+          ${bdList.map(p => {
+            const pct = st.totalRealAll ? ((p.count / st.totalRealAll) * 100).toFixed(1) : '0.0';
+            const bw = p.count ? Math.max(4, Math.round((p.count / maxBd) * 100)) : 0;
+            const on = S.stats.proc === p.name;
+            return `<button type="button" class="st-bd-row ${on ? 'on' : ''}" data-sp="${esc(p.name)}">
+              <div class="st-bd-top">
+                <span class="st-bd-name"><i style="background:${p.color}"></i>${esc(p.name)}</span>
+                <span class="st-bd-cnt">${p.count} ca <small>(${pct}%)</small></span>
+              </div>
+              <div class="st-bd-track"><div class="st-bd-fill" style="width:${bw}%;background:${p.color}"></div></div>
+            </button>`;
+          }).join('')}
+        </div>
+        <div class="st-post-row">
+          <span style="display:flex;align-items:center;gap:6px"><span class="sf-dot" style="width:9px;height:9px;background:${((S.init.procedures || []).find(p => isPostponedTag(p.name)) || { color: colorOf('Hoãn') }).color}"></span>Hoãn (không cộng vào tổng)</span>
+          <b>${st.postponedCount} ca</b>
+        </div>
+      </div>`;
+  }
+
+  $('modal').innerHTML = `<div class="mhead">
+      <div class="mhead-left">
+        <button type="button" class="mback" id="st_back">‹ Tìm &amp; Lọc</button>
+        <h2>Thống kê nhanh</h2>
+      </div>
+      <button type="button" class="mclose" id="m_x" title="Đóng" aria-label="Đóng">✕</button>
+    </div>
+    <div class="st-presets">
+      ${presets.map(pr => `<button type="button" class="st-pill ${S.stats.preset === pr.id ? 'on' : ''}" data-preset="${pr.id}">${esc(pr.label)}</button>`).join('')}
+    </div>
+    ${S.stats.preset === 'custom' ? `<div class="st-custom-dates">
+      <label>Từ ngày<input id="st_from" type="date" value="${esc(fromStr)}"></label>
+      <label>Đến ngày<input id="st_to" type="date" value="${esc(toStr)}"></label>
+    </div>` : ''}
+    ${bodyHtml}`;
+
+  $('m_x').onclick = closeModal;
+  $('st_back').onclick = () => openSearchModal();
+  $('modal').querySelectorAll('[data-preset]').forEach(b => b.onclick = () => {
+    S.stats.preset = b.dataset.preset;
+    S.stats.selectedBucket = '';
+    openQuickStats();
+  });
+  if ($('st_from')) {
+    $('st_from').onchange = e => { S.stats.from = e.target.value; S.stats.selectedBucket = ''; openQuickStats(); };
+    $('st_to').onchange = e => { S.stats.to = e.target.value; S.stats.selectedBucket = ''; openQuickStats(); };
+  }
+  $('modal').querySelectorAll('[data-sp]').forEach(b => b.onclick = () => {
+    const p = b.dataset.sp;
+    S.stats.proc = (S.stats.proc === p && p !== 'ALL') ? 'ALL' : p;
+    S.stats.selectedBucket = '';
+    renderQuickStats(dataMap, fromStr, toStr, false);
+  });
+  $('modal').querySelectorAll('[data-gran]').forEach(b => b.onclick = () => {
+    S.stats.gran = b.dataset.gran;
+    S.stats.selectedBucket = '';
+    renderQuickStats(dataMap, fromStr, toStr, false);
+  });
+  $('modal').querySelectorAll('[data-bucket]').forEach(b => b.onclick = () => {
+    S.stats.selectedBucket = b.dataset.bucket;
+    renderQuickStats(dataMap, fromStr, toStr, false);
+  });
 }
 
 start();
