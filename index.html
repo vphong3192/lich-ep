@@ -46,10 +46,10 @@
   --loading-bg:rgba(15,20,25,.65);--toast-bg:#e6edf3;--toast-text:#111;
   --err-bg:#3b1818;--err-text:#fca5a5;
 }
-html{font-size:var(--base-fs)}
+html{font-size:var(--base-fs);overscroll-behavior-x:none}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:1rem;transition:background .15s,color .15s}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:1rem;transition:background .15s,color .15s;overscroll-behavior-x:none}
 body.month-lock{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
 
 /* Header */
@@ -133,17 +133,17 @@ body.month-lock .chips{max-width:none;border-bottom:1px solid var(--line);backgr
 .chip.dim{opacity:.48}
 .chip.all{border-color:var(--line);color:var(--muted)}
 
-.wrap{padding:10px 12px 24px;max-width:1200px;margin:0 auto;width:100%}
+.wrap{padding:10px 12px 24px;max-width:1200px;margin:0 auto;width:100%;touch-action:pan-y;overscroll-behavior-x:contain}
 body.month-lock .wrap{flex:1;min-height:0;max-width:none;padding:0;display:flex;flex-direction:row;overflow:hidden}
 body.month-lock .wrap.split-v{flex-direction:column}
 
 /* Month Full-Viewport Teamup Grid */
-.cal-pane{flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column;position:relative;background:var(--bg);padding-bottom:env(safe-area-inset-bottom)}
+.cal-pane{flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column;position:relative;background:var(--bg);padding-bottom:env(safe-area-inset-bottom);touch-action:pan-y;overscroll-behavior-x:contain}
 .weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--line);background:var(--bg);flex-shrink:0}
 .weekdays div{text-align:center;color:var(--muted);font-weight:600;font-size:.8rem;padding:5px 0 4px}
 .weekdays div.wk{color:var(--weekend)}
 .grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(var(--weeks,5),minmax(0,1fr));gap:0}
-.cell{background:transparent;border:none;border-bottom:1px solid var(--line-soft);border-right:1px solid var(--line-soft);border-radius:0;min-height:0;padding:4px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0;overflow:hidden;transition:background .1s}
+.cell{background:transparent;border:none;border-bottom:1px solid var(--line-soft);border-right:1px solid var(--line-soft);border-radius:0;min-height:0;padding:4px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0;overflow:hidden}
 .cell:nth-child(7n){border-right:none}
 .cell:hover{background:rgba(var(--accent-rgb),.07)}
 .cell.selected{box-shadow:inset 0 0 0 1.8px var(--accent);background:rgba(var(--accent-rgb),.10)!important}
@@ -263,7 +263,6 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 @media (max-width:1080px){
   header{min-height:calc(46px + env(safe-area-inset-top))}
   .h-row{min-height:46px}
-  .h-nav-btn{display:none}
   #searchToggleBtn{display:inline-flex}
   .search{display:none;width:100%;padding:6px 0 8px;border-top:1px solid var(--line)}
   .search.open{display:flex}
@@ -280,6 +279,7 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
   .more{font-size:.62rem}
 }
 @media (max-width:739px){
+  .h-nav-btn{display:none}
   .views{display:none}
   .fbtn span{display:none}
   .fbtn{padding:6px 8px}
@@ -409,12 +409,12 @@ const NOTE_TAG = 'ghi chú';
 const POSTPONED_TAG = 'hoãn';
 const S = {
   view: 'month', cur: new Date(), data: {},
-  init: { doctors: [], procedures: [] }, procMap: {}, doctor: '', selected: new Set(), filterOpen: false,
+  init: { doctors: [], procedures: [] }, procMap: {}, procRank: {}, doctor: '', selected: new Set(), filterOpen: false,
   loadedFrom: '', loadedTo: '', lastSync: 0,
   theme: 'light', font: 14,
   selectedDay: '', sideDetailId: '',
   duoSplit: true, deskSplit: false, duoVSplit: false,
-  searchOpen: false, drawerOpen: false
+  searchOpen: false, drawerOpen: false, lastSwipeAt: 0, pillCap: null
 };
 let pending = [], loadSeq = 0, lastLayout = '';
 const $ = id => document.getElementById(id);
@@ -430,10 +430,10 @@ const WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
 const fmtVN = k => { const d = fromK(k); return `${WD[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`; };
 S.selectedDay = kOf(new Date());
 
-// Khoảng tải rộng: ±6 tháng quanh ngày đang xem
+// Khoảng tải rộng: ±12 tháng quanh ngày đang xem
 function wideRange(d) {
-  const s = new Date(d.getFullYear(), d.getMonth() - 6, 1);
-  const e = new Date(d.getFullYear(), d.getMonth() + 7, 0);
+  const s = new Date(d.getFullYear(), d.getMonth() - 12, 1);
+  const e = new Date(d.getFullYear(), d.getMonth() + 13, 0);
   return [kOf(s), kOf(e)];
 }
 
@@ -493,8 +493,8 @@ function setStore(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 const colorOf = name => S.procMap[name] || '#9e9e9e';
 function procsOf(c) {
   const arr = Array.isArray(c.procs) ? c.procs : String(c.dx || '').split(';').map(x => x.trim()).filter(Boolean);
-  const order = (S.init.procedures || []).map(p => p.name);
-  const rank = x => { const i = order.indexOf(x); return i < 0 ? 999 : i; };
+  if (arr.length <= 1) return arr;
+  const rank = x => (x in S.procRank ? S.procRank[x] : 999);
   return arr.slice().sort((a, b) => rank(a) - rank(b));
 }
 const isNoteTag = name => String(name || '').trim().toLowerCase() === NOTE_TAG;
@@ -541,8 +541,9 @@ function applyFont(px, showMsg) {
   if ($('fontDec')) $('fontDec').disabled = S.font <= FONT_STEPS[0];
   if ($('fontInc')) $('fontInc').disabled = S.font >= FONT_STEPS[FONT_STEPS.length - 1];
   if ($('fontVal')) $('fontVal').textContent = S.font + 'px';
+  S.pillCap = null;
   if (showMsg) toast(`Cỡ chữ: ${S.font}px`, 1200);
-  if (S.view === 'month' && typeof requestAnimationFrame === 'function') requestAnimationFrame(fitMonthPills);
+  if (S.view === 'month' && $('main') && $('main').innerHTML) renderMonth();
 }
 
 function stepFont(dir) {
@@ -563,7 +564,8 @@ function closeDrawer() {
 function applyInit(init) {
   S.init = init;
   S.procMap = {};
-  (init.procedures || []).forEach(p => S.procMap[p.name] = p.color);
+  S.procRank = {};
+  (init.procedures || []).forEach((p, i) => { S.procMap[p.name] = p.color; S.procRank[p.name] = i; });
   S.doctor = init.myDoctor || '';
   if ($('hSub')) $('hSub').textContent = 'Lịch can thiệp EP' + (S.doctor ? ' · ' + S.doctor : '');
   $('me').innerHTML = `<span>${esc(S.doctor || 'Tài khoản')}</span><a href="#" id="logoutBtn">Đăng xuất</a>`;
@@ -632,24 +634,28 @@ async function start() {
   $('searchBtn').onclick = doSearch;
   $('searchToggleBtn').onclick = () => {
     S.searchOpen = !S.searchOpen;
+    S.pillCap = null;
     if ($('searchBar')) $('searchBar').classList.toggle('open', S.searchOpen);
     if (S.searchOpen && $('q')) $('q').focus();
-    if (S.view === 'month' && typeof requestAnimationFrame === 'function') requestAnimationFrame(fitMonthPills);
+    if (S.view === 'month') renderMonth();
   };
   $('filterBtn').onclick = () => {
     S.filterOpen = !S.filterOpen;
+    S.pillCap = null;
     renderChips();
-    if (S.view === 'month' && typeof requestAnimationFrame === 'function') requestAnimationFrame(fitMonthPills);
+    if (S.view === 'month') renderMonth();
   };
   $('splitBtn').onclick = () => {
     const w = window.innerWidth;
     if (w > 1080) { S.deskSplit = !S.deskSplit; setStore('lhct_desk_split', S.deskSplit ? '1' : '0'); }
     else { S.duoSplit = !S.duoSplit; setStore('lhct_duo_split', S.duoSplit ? '1' : '0'); }
+    S.pillCap = null;
     render();
   };
   $('vsplitBtn').onclick = () => {
     S.duoVSplit = !S.duoVSplit;
     setStore('lhct_duo_vsplit', S.duoVSplit ? '1' : '0');
+    S.pillCap = null;
     render();
   };
   $('titleWrap').onclick = openJump;
@@ -759,9 +765,10 @@ async function load(force, showIndicator) {
     return;
   }
 
+  if (!force && S.loadedFrom) render();
   const [ws, we] = wideRange(S.cur);
   const my = ++loadSeq;
-  const needOverlay = !force || showIndicator;
+  const needOverlay = !!showIndicator || (!force && !S.loadedFrom);
   if (needOverlay) loading(true);
   try {
     const d = await call('getRange', ws, we);
@@ -806,10 +813,12 @@ function render() {
   if (S.view !== 'month') {
     $('main').className = 'wrap';
     $('main').querySelectorAll('.card').forEach(el => el.onclick = e => {
+      if (Date.now() - S.lastSwipeAt < 380) return;
       e.stopPropagation();
       openDay(el.dataset.k, (S.data[el.dataset.k] || []).find(x => x.id === el.dataset.id));
     });
     $('main').querySelectorAll('.add,.dayhead[data-k]').forEach(el => el.onclick = e => {
+      if (Date.now() - S.lastSwipeAt < 380) return;
       e.stopPropagation();
       openDay(el.dataset.k, null, el.classList.contains('add'));
     });
@@ -874,32 +883,43 @@ function card(c, k, full) {
     ${sub ? `<div class="sub">${sub}</div>` : ''}${full && c.note ? `<div class="sub">${esc(c.note)}</div>` : ''}</div>`;
 }
 
-function fitMonthPills() {
+function pillCapKey(weeks) {
+  const w = typeof window !== 'undefined' ? window.innerWidth : 1200;
+  const h = typeof window !== 'undefined' ? window.innerHeight : 800;
+  return `${weeks}|${S.font}|${layoutMode()}|${S.filterOpen ? 1 : 0}|${S.searchOpen ? 1 : 0}|${w}x${h}`;
+}
+
+function fitMonthPills(capKey) {
   if (S.view !== 'month') return;
-  $('main').querySelectorAll('.cell').forEach(cell => {
+  const cells = Array.from($('main').querySelectorAll('.cell'));
+  if (!cells.length) return;
+  const sampleCell = cells.find(c => c.querySelector('.pills .pill'));
+  if (!sampleCell) return;
+  const samplePillsEl = sampleCell.querySelector('.pills');
+  const firstPill = samplePillsEl && samplePillsEl.querySelector('.pill');
+  if (!samplePillsEl || !firstPill) return;
+
+  // Single layout read before any writes (0 forced reflow loops)
+  const avail = samplePillsEl.clientHeight;
+  if (avail <= 0) return;
+  const ph = (firstPill.offsetHeight || 15) + 1.5;
+  const noMore = Math.max(1, Math.floor((avail + 1.5) / ph));
+  const withMore = Math.max(1, Math.floor((avail - 13 + 1.5) / ph));
+  if (capKey) S.pillCap = { key: capKey, noMore, withMore };
+
+  // Write-only pass across cells
+  cells.forEach(cell => {
     const pillsEl = cell.querySelector('.pills');
     const moreEl = cell.querySelector('.more');
     if (!pillsEl) return;
-    const pills = Array.from(pillsEl.querySelectorAll('.pill'));
+    const pills = pillsEl.querySelectorAll('.pill');
     if (!pills.length) { if (moreEl) moreEl.hidden = true; return; }
-    pills.forEach(p => { p.hidden = false; });
-    if (moreEl) moreEl.hidden = true;
-
-    const avail = pillsEl.clientHeight;
-    if (avail <= 0) return;
-    const ph = (pills[0].offsetHeight || 15) + 1.5;
     const total = Number(cell.dataset.total || pills.length);
-    const maxNoMore = Math.max(1, Math.floor((avail + 1.5) / ph));
-    if (total <= maxNoMore && pills.length <= maxNoMore) {
-      if (moreEl) moreEl.hidden = true;
-      return;
-    }
-    const maxWithMore = Math.max(1, Math.floor((avail - 13 + 1.5) / ph));
-    const show = Math.min(pills.length, maxWithMore);
-    pills.forEach((p, idx) => { p.hidden = idx >= show; });
-    if (moreEl && total > show) {
-      moreEl.textContent = `+${total - show}`;
-      moreEl.hidden = false;
+    const show = total <= noMore && pills.length <= noMore ? pills.length : Math.min(pills.length, withMore);
+    for (let idx = 0; idx < pills.length; idx++) pills[idx].hidden = idx >= show;
+    if (moreEl) {
+      if (total > show) { moreEl.textContent = `+${total - show}`; moreEl.hidden = false; }
+      else moreEl.hidden = true;
     }
   });
 }
@@ -910,6 +930,8 @@ function renderMonth() {
   const [s, e] = rangeOf(); const curM = S.cur.getMonth(); const todayK = kOf(new Date());
   const days = []; for (let d = new Date(s); d <= e; d = addDays(d, 1)) days.push(d);
   const weeks = Math.max(4, Math.ceil(days.length / 7));
+  const capKey = pillCapKey(weeks);
+  const cap = S.pillCap && S.pillCap.key === capKey ? S.pillCap : null;
 
   if (!S.selectedDay || S.selectedDay < kOf(s) || S.selectedDay > kOf(e)) {
     S.selectedDay = (todayK >= kOf(s) && todayK <= kOf(e)) ? todayK : kOf(new Date(S.cur.getFullYear(), curM, 1));
@@ -920,8 +942,14 @@ function renderMonth() {
   days.forEach((d, i) => {
     const k = kOf(d), list = visible(S.data[k]), n = list.length, nc = countCases(list), inM = d.getMonth() === curM;
     const cls = ['cell', inM ? '' : 'other', k === todayK ? 'today' : '', i % 7 >= 5 ? 'weekend' : '', isSplit && k === S.selectedDay ? 'selected' : ''].filter(Boolean).join(' ');
-    h += `<div class="${cls}" data-k="${k}" data-total="${n}"><div class="top ${nc ? '' : 'no-cnt'}"><span class="dnum">${d.getDate()}</span>${nc ? `<span class="count">${nc}</span>` : ''}</div>
-      <div class="pills">${list.slice(0, 12).map(pill).join('')}</div><div class="more" hidden></div></div>`;
+    if (cap) {
+      const show = n <= cap.noMore ? n : Math.min(n, cap.withMore);
+      h += `<div class="${cls}" data-k="${k}" data-total="${n}"><div class="top ${nc ? '' : 'no-cnt'}"><span class="dnum">${d.getDate()}</span>${nc ? `<span class="count">${nc}</span>` : ''}</div>
+        <div class="pills">${list.slice(0, show).map(pill).join('')}</div>${n > show ? `<div class="more">+${n - show}</div>` : ''}</div>`;
+    } else {
+      h += `<div class="${cls}" data-k="${k}" data-total="${n}"><div class="top ${nc ? '' : 'no-cnt'}"><span class="dnum">${d.getDate()}</span>${nc ? `<span class="count">${nc}</span>` : ''}</div>
+        <div class="pills">${list.slice(0, 8).map(pill).join('')}</div><div class="more" hidden></div></div>`;
+    }
   });
   h += '</div>' + (isSplit ? '' : '<button id="fabBtn" class="fab" type="button" title="Thêm ca mới">+</button>') + '</div>';
   if (isSplit) h += '<aside class="side-panel" id="sidePanel"></aside>';
@@ -930,6 +958,7 @@ function renderMonth() {
   $('main').innerHTML = h;
 
   $('main').querySelectorAll('.cell').forEach(el => el.onclick = () => {
+    if (Date.now() - S.lastSwipeAt < 380) return;
     const k = el.dataset.k;
     S.selectedDay = k;
     S.sideDetailId = '';
@@ -949,8 +978,10 @@ function renderMonth() {
     };
   }
   if (isSplit) renderSidePanel();
-  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(fitMonthPills);
-  else fitMonthPills();
+  if (!cap) {
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => fitMonthPills(capKey));
+    else fitMonthPills(capKey);
+  }
 }
 
 function renderSidePanel() {
@@ -1254,22 +1285,65 @@ function bindNav() {
     else if (e.key === 'ArrowRight') shift(1);
     else if (e.key === 't' || e.key === 'T') { S.cur = new Date(); S.selectedDay = kOf(S.cur); load(); }
   });
-  let sx = 0, sy = 0, st = 0, ignoreSwipe = false;
-  $('main').addEventListener('touchstart', e => {
-    ignoreSwipe = !!(e.target && e.target.closest && e.target.closest('.side-panel, .chips'));
-    const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now();
+  let sx = 0, sy = 0, lx = 0, ly = 0, st = 0, swiping = false, axis = '', dragEl = null, snapTimer = null;
+  const mainEl = $('main');
+  mainEl.addEventListener('touchstart', e => {
+    swiping = false; axis = ''; dragEl = null;
+    if (!e.touches || e.touches.length !== 1) return;
+    if (S.drawerOpen || $('ov').classList.contains('show')) return;
+    const el = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement);
+    if (el && el.closest && el.closest('.side-panel, .chips, .fab, input, textarea, select')) return;
+    const t = e.touches[0];
+    sx = lx = t.clientX; sy = ly = t.clientY; st = Date.now(); swiping = true;
+    dragEl = mainEl.querySelector('.cal-pane') || mainEl.firstElementChild;
+    if (dragEl && dragEl.style) { clearTimeout(snapTimer); dragEl.style.transition = ''; }
   }, { passive: true });
-  $('main').addEventListener('touchend', e => {
-    if (ignoreSwipe) return;
-    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-    if (Date.now() - st < 600 && Math.abs(dx) > 60 && Math.abs(dy) < 50) shift(dx < 0 ? 1 : -1);
-  }, { passive: true });
+  mainEl.addEventListener('touchmove', e => {
+    if (!swiping || !e.touches || !e.touches.length) return;
+    const t = e.touches[0];
+    lx = t.clientX; ly = t.clientY;
+    const dx = lx - sx, dy = ly - sy;
+    if (!axis && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+      axis = Math.abs(dx) >= Math.abs(dy) * 1.05 ? 'h' : 'v';
+    }
+    if (axis === 'h') {
+      if (e.cancelable) e.preventDefault();
+      if (dragEl && dragEl.style) {
+        const offset = Math.max(-56, Math.min(56, dx * 0.35));
+        dragEl.style.willChange = 'transform';
+        dragEl.style.transform = `translate3d(${offset.toFixed(1)}px,0,0)`;
+      }
+    }
+  }, { passive: false });
+  const finishSwipe = e => {
+    if (!swiping) return;
+    swiping = false;
+    const t = e.changedTouches && e.changedTouches[0];
+    if (t) { lx = t.clientX; ly = t.clientY; }
+    const dx = lx - sx, dy = ly - sy, dt = Date.now() - st;
+    if (dragEl && dragEl.style) {
+      const box = dragEl;
+      box.style.transition = 'transform .15s ease-out';
+      box.style.transform = '';
+      box.style.willChange = '';
+      snapTimer = setTimeout(() => { if (box && box.style) box.style.transition = ''; }, 160);
+    }
+    const isHorizontal = axis === 'h' || (!axis && Math.abs(dx) > Math.abs(dy) * 1.15);
+    if (isHorizontal && Math.abs(dx) >= 16) S.lastSwipeAt = Date.now();
+    if (isHorizontal && Math.abs(dx) >= 36 && dt < 1400) {
+      shift(dx < 0 ? 1 : -1);
+    }
+    axis = ''; dragEl = null;
+  };
+  mainEl.addEventListener('touchend', finishSwipe, { passive: true });
+  mainEl.addEventListener('touchcancel', finishSwipe, { passive: true });
   let rt = null;
   window.addEventListener('resize', () => {
     clearTimeout(rt);
     rt = setTimeout(() => {
-      if (layoutMode() !== lastLayout) render();
-      else if (S.view === 'month') { syncSplitButtons(); fitMonthPills(); }
+      S.pillCap = null;
+      if (layoutMode() !== lastLayout || S.view === 'month') render();
+      else syncSplitButtons();
     }, 90);
   });
   document.addEventListener('visibilitychange', () => {
