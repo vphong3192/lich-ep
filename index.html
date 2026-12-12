@@ -128,8 +128,7 @@ input,textarea,select{font:inherit;border:1px solid var(--line);border-radius:8p
 /* Unified Search & Filter Modal + Quick Stats */
 .modal.modal-wide{max-width:640px}
 .sf-input-wrap{position:relative;display:flex;align-items:center}
-.sf-icon{position:absolute;left:11px;color:var(--muted);pointer-events:none;display:inline-flex}
-.sf-input-wrap input{padding:9px 36px 9px 34px;border-radius:11px;font-size:max(1rem,15px)}
+.modal .sf-input-wrap input{padding:9px 36px 9px 12px;border-radius:11px;font-size:max(1rem,16px)}
 .sf-clear{position:absolute;right:6px;width:28px;height:28px;padding:0;border:none;background:transparent;border-radius:50%;color:var(--muted);font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
 .sf-clear:hover{background:var(--hover);color:var(--text)}
 .sf-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 8px}
@@ -1586,7 +1585,6 @@ function openSearchModal(opts) {
       <button type="button" class="mclose" id="m_x" title="Đóng" aria-label="Đóng">✕</button>
     </div>
     <div class="sf-input-wrap">
-      <span class="sf-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg></span>
       <input id="sf_q" type="text" value="${esc(draftQuery)}" placeholder="Nhập tên bệnh nhân hoặc SĐT...">
       <button type="button" class="sf-clear" id="sf_q_clear" title="Xóa từ khóa" aria-label="Xóa từ khóa" hidden>✕</button>
     </div>
