@@ -112,6 +112,12 @@ input,textarea,select{font:inherit;border:1px solid var(--line);border-radius:8p
 .fgroup button:disabled{opacity:.35;cursor:default}
 .fgroup span{padding:0 8px;font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);border-right:1px solid var(--line);line-height:26px;min-width:44px;text-align:center}
 .drawer-btn{width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:.9rem;font-weight:600;display:flex;align-items:center;gap:8px;background:var(--bg)}
+.drawer-sort{display:flex;flex-direction:column;gap:6px}
+.sort-seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.sort-seg button{border:none;border-radius:0;padding:7px 6px;font-size:.82rem;font-weight:600;background:transparent;color:var(--muted);white-space:nowrap}
+.sort-seg button:hover{background:var(--hover);color:var(--text)}
+.sort-seg button.active,.sort-seg button.active:hover{background:var(--accent);color:#fff}
+.drawer-hint{font-size:.76rem;line-height:1.35;color:var(--muted)}
 .drawer-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px}
 .drawer-foot a{color:var(--danger);font-weight:600;text-decoration:none}
 .drawer-foot a:hover{text-decoration:underline}
@@ -447,6 +453,14 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
           <button id="fontInc" type="button" title="Tăng cỡ chữ">A+</button>
         </div>
       </div>
+      <div class="drawer-sort">
+        <div class="drawer-row"><span>Sắp xếp lịch</span></div>
+        <div class="sort-seg" id="sortModeSeg" role="radiogroup" aria-label="Sắp xếp các ca trên lịch">
+          <button type="button" data-sort="proc" role="radio" aria-checked="true" title="Gom nhóm theo thủ thuật: Note → AF → SVT → PVC → Pacemaker → EPS → Hoãn">Theo thủ thuật</button>
+          <button type="button" data-sort="created" role="radio" aria-checked="false" title="Sắp xếp theo thứ tự nhập tên bệnh nhân (ca hẹn trước ở trên)">Thứ tự nhập</button>
+        </div>
+        <div class="drawer-hint" id="sortModeHint"></div>
+      </div>
       <button id="themeBtn" class="drawer-btn" type="button" title="Đổi giao diện Sáng / Tối">🌙 Giao diện Tối</button>
     </div>
     <div class="drawer-sec">
@@ -484,7 +498,7 @@ const S = {
   view: 'month', cur: new Date(), data: {},
   init: { doctors: [], procedures: [] }, procMap: {}, procRank: {}, doctor: '', selected: new Set(),
   loadedFrom: '', loadedTo: '', lastSync: 0,
-  theme: 'light', font: 14,
+  theme: 'light', font: 14, sortMode: 'proc',
   selectedDay: '', sideDetailId: '',
   duoSplit: true, deskSplit: false, duoVSplit: false,
   drawerOpen: false, lastSwipeAt: 0, pillCap: null,
@@ -579,10 +593,65 @@ const isPostponed = c => procsOf(c).some(isPostponedTag);
 const countCases = list => (list || []).filter(c => !isNoteOnly(c) && !isPostponed(c)).length;
 const mainColor = c => colorOf(procsOf(c)[0]);
 function textOn(hex) { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) > 165 ? '#1b1f24' : '#fff'; }
+function normProcText(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();
+}
+function procGroupRank(name) {
+  const t = normProcText(name);
+  if (!t) return 6;
+  if (t === 'hoan' || /\bhoan\b/.test(t) || /\bpostpone/.test(t)) return 7;
+  if (t === 'ghi chu' || t === 'note' || /^ghi\s*chu\b/.test(t) || /\bnote\b/.test(t)) return 0;
+  if (/\b(af|afl|afib|aflutter)\b/.test(t) || /rung\s*nhi|cuong\s*nhi/.test(t)) return 1;
+  if (/\b(svt|psvt|avnrt|avrt|wpw)\b/.test(t)) return 2;
+  if (/\b(pvc|pvcs|vt|vf|ntt)\b/.test(t) || /ngoai\s*tam\s*thu/.test(t)) return 3;
+  if (/pacemaker|\b(pm|ppm|icd|crt|crtd|crtp|cied|his|lbbap|csp)\b/.test(t) || /tao\s*nhip|may\s*pha\s*rung/.test(t)) return 4;
+  if (/\beps\b|\bep\s*study\b|tham\s*do\s*dien\s*sinh\s*ly/.test(t)) return 5;
+  return 6;
+}
+function caseSortKey(c) {
+  const ps = procsOf(c);
+  if (!ps.length) return [6, 9999];
+  if (ps.some(p => procGroupRank(p) === 7)) return [7, 0];
+  if (ps.every(p => procGroupRank(p) === 0)) return [0, 0];
+  let bestG = 6, bestSub = 9999;
+  for (let i = 0; i < ps.length; i++) {
+    const p = ps[i], g = procGroupRank(p);
+    if (g === 0) continue;
+    const sub = g === 6 ? (p in S.procRank ? S.procRank[p] : 999) : 0;
+    if (g < bestG || (g === bestG && sub < bestSub)) { bestG = g; bestSub = sub; }
+  }
+  return [bestG, bestSub];
+}
+function createdTimeMs(c) {
+  const raw = String((c && c.created) || '').trim();
+  if (!raw) return Infinity;
+  const iso = Date.parse(raw);
+  if (!isNaN(iso)) return iso;
+  const m = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+  if (m) return new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)).getTime();
+  return Infinity;
+}
+function sortCases(list) {
+  const arr = list || [];
+  if (arr.length <= 1) return arr.slice();
+  return arr.map((c, i) => ({
+    c, i,
+    t: createdTimeMs(c),
+    g: S.sortMode === 'created' ? null : caseSortKey(c)
+  })).sort((a, b) => {
+    if (a.g && b.g) {
+      if (a.g[0] !== b.g[0]) return a.g[0] - b.g[0];
+      if (a.g[1] !== b.g[1]) return a.g[1] - b.g[1];
+    }
+    if (a.t !== b.t) return a.t - b.t;
+    return a.i - b.i;
+  }).map(x => x.c);
+}
 const visible = list => {
   const arr = list || [];
-  if (!S.selected.size) return arr;
-  return arr.filter(c => procsOf(c).some(x => S.selected.has(x)));
+  const filtered = S.selected.size ? arr.filter(c => procsOf(c).some(x => S.selected.has(x))) : arr;
+  return sortCases(filtered);
 };
 
 function layoutMode() {
@@ -625,6 +694,26 @@ function stepFont(dir) {
   const i = FONT_STEPS.indexOf(S.font);
   const next = FONT_STEPS[Math.max(0, Math.min(FONT_STEPS.length - 1, (i < 0 ? 2 : i) + dir))];
   if (next !== S.font) applyFont(next, true);
+}
+
+function applySortMode(mode, showMsg) {
+  S.sortMode = mode === 'created' ? 'created' : 'proc';
+  setStore('lhct_sort', S.sortMode);
+  document.querySelectorAll('#sortModeSeg button').forEach(b => {
+    const on = b.dataset.sort === S.sortMode;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  const hint = $('sortModeHint');
+  if (hint) {
+    hint.textContent = S.sortMode === 'created'
+      ? 'Xếp theo thứ tự nhập bệnh nhân (ca hẹn trước ở trên).'
+      : 'Gom nhóm: Note → AF → SVT → PVC → Pacemaker → EPS → Hoãn (trong nhóm xếp ca hẹn trước ở trên).';
+  }
+  if (showMsg) {
+    toast(S.sortMode === 'created' ? 'Sắp xếp: Theo thứ tự nhập' : 'Sắp xếp: Gom nhóm theo thủ thuật', 1800);
+  }
+  if ($('main') && $('main').innerHTML) render();
 }
 
 function openDrawer() {
@@ -688,6 +777,7 @@ function syncViewButtons() {
 async function start() {
   applyTheme(getStore('lhct_theme') || 'light');
   applyFont(Number(getStore('lhct_font')) || 14, false);
+  applySortMode(getStore('lhct_sort') || 'proc', false);
   S.duoSplit = getStore('lhct_duo_split') !== '0';
   S.deskSplit = getStore('lhct_desk_split') === '1';
   S.duoVSplit = getStore('lhct_duo_vsplit') === '1';
@@ -695,6 +785,7 @@ async function start() {
   $('themeBtn').onclick = () => applyTheme(S.theme === 'dark' ? 'light' : 'dark');
   $('fontDec').onclick = () => stepFont(-1);
   $('fontInc').onclick = () => stepFont(1);
+  document.querySelectorAll('#sortModeSeg button').forEach(b => b.onclick = () => { if (b.dataset.sort !== S.sortMode) applySortMode(b.dataset.sort, true); });
   $('menuBtn').onclick = openDrawer;
   $('drawerClose').onclick = closeDrawer;
   $('drawerOv').onclick = e => { if (e.target.id === 'drawerOv') closeDrawer(); };
@@ -1108,7 +1199,7 @@ function renderList() {
 
 function openDay(k, selected, openNew) {
   if (selected) return openDetail(k, selected);
-  const list = S.data[k] || [], nc = countCases(list);
+  const list = sortCases(S.data[k] || []), nc = countCases(list);
   $('modal').innerHTML = `<div class="mhead">
       <h2>${fmtVN(k)} — ${nc} ca</h2>
       <button type="button" class="mclose" id="m_x" title="Đóng" aria-label="Đóng">✕</button>
