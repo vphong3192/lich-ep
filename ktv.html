@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lịch EP · KTV 3D</title>
+<link rel="manifest" href="ktv-manifest.webmanifest?v=1">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EP 3D">
+<meta name="theme-color" content="#6366f1">
+<script>
+(function () {
+  try {
+    if (localStorage.getItem('lhct_ktv_theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    var fs = Number(localStorage.getItem('lhct_ktv_font'));
+    if (fs >= 12 && fs <= 18) document.documentElement.style.setProperty('--base-fs', fs + 'px');
+  } catch (e) {}
+})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --base-fs:14px;
+  --bg:#ffffff;--card:#f6f8fa;--panel:#f9fafb;--surface-card:#ffffff;--line:#dfe4ea;--line-soft:rgba(0,0,0,.075);
+  --text:#1b1f24;--muted:#667080;
+  --accent-rgb:11,107,203;--accent:rgb(var(--accent-rgb));
+  --eam:#6366f1;--eam-bg:rgba(99,102,241,.085);--eam-grad:linear-gradient(135deg,#7c3aed,#2563eb);
+  --hard:#d97706;--hard-bg:rgba(217,119,6,.12);--hard-line:rgba(217,119,6,.38);
+  --danger:#c62828;--danger-line:#f0c4c4;
+  --hover:#eef1f5;--card-hover:#f3f7fc;--daycol:#eef1f5;--input-bg:#fff;--summary-bg:#f8fafc;
+  --count-bg:#475569;--weekend:#b45309;--overlay-bg:rgba(0,0,0,.38);
+  --loading-bg:rgba(255,255,255,.55);--toast-bg:#222;--toast-text:#fff;
+  --err-bg:#fdecea;--err-text:#8a1c1c;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b0e12;--card:#141920;--panel:#11161d;--surface-card:#19202a;--line:#27303b;--line-soft:rgba(255,255,255,.08);
+  --text:#eef2f6;--muted:#8b95a5;
+  --accent-rgb:56,139,253;--accent:rgb(var(--accent-rgb));
+  --eam:#818cf8;--eam-bg:rgba(99,102,241,.16);--eam-grad:linear-gradient(135deg,#7c3aed,#3b82f6);
+  --hard:#f59e0b;--hard-bg:rgba(245,158,11,.16);--hard-line:rgba(245,158,11,.42);
+  --danger:#f87171;--danger-line:#5c2828;
+  --hover:#212934;--card-hover:#202935;--daycol:#161c23;--input-bg:#12171d;--summary-bg:#131920;
+  --count-bg:#3b4656;--weekend:#f59e0b;--overlay-bg:rgba(0,0,0,.62);
+  --loading-bg:rgba(15,20,25,.65);--toast-bg:#e6edf3;--toast-text:#111;
+  --err-bg:#3b1818;--err-text:#fca5a5;
+}
+html{font-size:var(--base-fs);overscroll-behavior-x:none}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:1rem;transition:background .15s,color .15s;overscroll-behavior-x:none}
+body.month-lock{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+
+/* Header */
+header{position:sticky;top:0;z-index:8;background:var(--card);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 10px 0;min-height:calc(48px + env(safe-area-inset-top));display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex-shrink:0}
+.h-row{width:100%;min-height:48px;display:flex;align-items:center;gap:6px;min-width:0}
+.h-left{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto}
+.h-nav-btn{padding:4px 8px;flex-shrink:0}
+.h-title{min-width:0;cursor:pointer;border-radius:8px;padding:3px 6px}
+.h-title:hover{background:var(--hover)}
+header h1{font-size:1.05rem;margin:0;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header h1::after{content:' ▾';font-size:.78rem;color:var(--muted)}
+.h-sub{font-size:.72rem;color:var(--muted);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.h-right{display:flex;align-items:center;gap:5px;flex-shrink:0;margin-left:auto}
+.icon-btn{width:32px;height:32px;padding:0;border-radius:999px;border:none;background:transparent;color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;position:relative}
+.icon-btn:hover{background:var(--hover)}
+.menu-btn{background:var(--line-soft)}
+.today-btn{font-size:.78rem;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.eambtn{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;white-space:nowrap;font-weight:700;font-size:.78rem;flex-shrink:0;background:var(--surface-card);border:1px solid var(--line);color:var(--text)}
+.eambtn:hover{background:var(--eam-bg);border-color:var(--eam)}
+.eambtn.active,.eambtn.active:hover{background:var(--eam-grad);color:#fff;border-color:transparent}
+.eambtn b{font-size:.72rem;line-height:1;padding:1.5px 5px;border-radius:999px;background:var(--line-soft);font-variant-numeric:tabular-nums}
+.eambtn.active b{background:rgba(255,255,255,.24);color:#fff}
+.split-btn{font-size:.78rem;font-weight:700;padding:4px 9px;border-radius:999px;display:none;align-items:center;gap:4px;white-space:nowrap}
+.split-btn.active{background:var(--eam-bg);border-color:var(--eam);color:var(--eam)}
+
+.views{display:flex;border:1px solid var(--line);background:var(--bg);border-radius:9px;overflow:hidden;flex-shrink:0}
+.views button{border:none;border-radius:0;padding:5px 10px;font-size:.84rem;font-weight:600;white-space:nowrap;background:transparent;color:var(--muted)}
+.views button:hover{background:var(--hover);color:var(--text)}
+.views button.active,.views button.active:hover{background:var(--accent);color:#fff}
+
+button{font:inherit;border:1px solid var(--line);background:var(--surface-card);border-radius:8px;padding:6px 12px;cursor:pointer;color:inherit}
+button:hover{background:var(--hover)}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.primary:hover{background:var(--accent);filter:brightness(1.08)}
+button.eam-pri{background:var(--eam-grad);color:#fff;border-color:transparent;font-weight:600}
+button.eam-pri:hover{filter:brightness(1.08);background:var(--eam-grad)}
+input,textarea,select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;background:var(--input-bg);color:inherit}
+
+/* Slide-in Drawer */
+.drawer-ov{position:fixed;inset:0;background:var(--overlay-bg);z-index:25;display:none}
+.drawer-ov.show{display:flex}
+.drawer{width:min(285px,84vw);height:100%;background:var(--card);border-right:1px solid var(--line);padding:calc(14px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;overflow-y:auto;box-shadow:8px 0 30px rgba(0,0,0,.28)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.drawer-head b{font-size:1.05rem;display:block}
+.drawer-head small{color:var(--muted);font-size:.82rem}
+.drawer-lbl-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.drawer-lbl{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
+.drawer-lbl-row .drawer-lbl{margin-bottom:0}
+.drawer-link{border:none;background:transparent;padding:0;font-size:.78rem;font-weight:600;color:var(--accent)}
+.drawer-link:hover{background:transparent;text-decoration:underline}
+.drawer-views{display:flex;flex-direction:column;gap:4px}
+.drawer-views button{text-align:left;border:none;background:transparent;padding:8px 10px;border-radius:8px;font-weight:600;color:var(--text)}
+.drawer-views button:hover{background:var(--hover)}
+.drawer-views button.active{background:var(--accent);color:#fff}
+.drawer-procs{display:flex;flex-direction:column;gap:5px}
+.dp-row{width:100%;text-align:left;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.86rem}
+.dp-row:hover{background:var(--hover)}
+.dp-row.on{border-color:var(--eam);background:var(--eam-bg);font-weight:700}
+.dp-left{display:flex;align-items:center;gap:8px;min-width:0}
+.dp-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.dp-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dp-cnt{font-size:.78rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;flex-shrink:0}
+.drawer-sec{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.drawer-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.92rem;font-weight:600}
+.fgroup{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.fgroup button{border:none;border-radius:0;padding:5px 10px;font-size:.84rem;font-weight:700;min-width:34px;line-height:1.2;background:transparent}
+.fgroup button:disabled{opacity:.35;cursor:default}
+.fgroup span{padding:0 8px;font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);border-right:1px solid var(--line);line-height:26px;min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.drawer-btn{width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:.9rem;font-weight:600;display:flex;align-items:center;gap:8px;background:var(--bg)}
+.drawer-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.drawer-foot-info{min-width:0}
+.drawer-foot-info b{display:block;color:var(--text);font-size:.86rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drawer-foot-info small{display:block;font-size:.74rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drawer-foot a{color:var(--danger);font-weight:600;text-decoration:none;flex-shrink:0}
+.drawer-foot a:hover{text-decoration:underline}
+
+.errbox{margin:8px auto;max-width:1200px;padding:10px 14px;border-radius:10px;background:var(--err-bg);color:var(--err-text);font-weight:600}
+.fbanner{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 12px;background:var(--eam-bg);border-bottom:1px solid rgba(99,102,241,.28);flex-shrink:0;font-size:.84rem}
+.fb-pills{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0}
+.fb-lbl{font-size:.78rem;font-weight:700;color:var(--muted)}
+.fb-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.fb-acts{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.fb-acts button{padding:3px 9px;font-size:.78rem;font-weight:600;border-radius:7px}
+.fb-acts .fb-clear{color:var(--danger);border-color:var(--danger-line)}
+
+.wrap{padding:10px 12px 24px;max-width:1200px;margin:0 auto;width:100%;touch-action:pan-y;overscroll-behavior-x:contain}
+body.month-lock .wrap{flex:1;min-height:0;max-width:none;padding:0;display:flex;flex-direction:row;overflow:hidden}
+body.month-lock .wrap.split-v{flex-direction:column}
+
+/* Month Full-Viewport Teamup Grid */
+.cal-pane{flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column;position:relative;background:var(--bg);padding-bottom:env(safe-area-inset-bottom);touch-action:pan-y;overscroll-behavior-x:contain}
+.weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--line);background:var(--bg);flex-shrink:0}
+.weekdays div{text-align:center;color:var(--muted);font-weight:600;font-size:.8rem;padding:5px 0 4px}
+.weekdays div.wk{color:var(--weekend)}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(var(--weeks,5),minmax(0,1fr));gap:0}
+.cell{background:transparent;border:none;border-bottom:1px solid var(--line-soft);border-right:1px solid var(--line-soft);border-radius:0;min-height:0;padding:4px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0;overflow:hidden;text-align:left}
+.cell:nth-child(7n){border-right:none}
+.cell.has-3d{background:var(--eam-bg)}
+.cell:hover{background:rgba(var(--accent-rgb),.07)}
+.cell.selected{box-shadow:inset 0 0 0 1.8px var(--eam);background:rgba(99,102,241,.14)!important}
+.cell.other{opacity:.38}
+.top{display:flex;justify-content:space-between;align-items:center;gap:2px;padding:0 2px;height:1.45em;flex-shrink:0}
+.top-r{display:inline-flex;align-items:center;gap:2px;flex-shrink:0}
+.dnum{font-weight:600;font-size:.82rem;width:1.6em;height:1.6em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;line-height:1;font-variant-numeric:tabular-nums}
+.weekend .dnum{color:var(--weekend)}
+.today .dnum{background:var(--accent);color:#fff;font-weight:700}
+.cnt-3d{font-weight:800;font-size:.64rem;line-height:1.15;padding:1px 5px;border-radius:999px;background:var(--eam-grad);color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.count{font-weight:700;font-size:.64rem;line-height:1.15;padding:1px 4.5px;border-radius:999px;background:var(--count-bg);color:#fff;white-space:nowrap;opacity:.88;font-variant-numeric:tabular-nums}
+.pills{flex:1;min-height:0;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.pill{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:.76rem;line-height:1.24;padding:1.5px 6px;border-radius:999px;white-space:nowrap;overflow:hidden;flex-shrink:0;font-weight:600;letter-spacing:-.01em}
+.pill-l{display:inline-flex;align-items:center;gap:2.5px;min-width:0;overflow:hidden}
+.pill-txt{overflow:hidden;text-overflow:ellipsis}
+.pill-cnt{font-size:.7rem;opacity:.92;flex-shrink:0;font-variant-numeric:tabular-nums}
+.hard-dot{width:5.5px;height:5.5px;border-radius:50%;background:#f59e0b;border:1px solid #fff;flex-shrink:0}
+.more{color:var(--muted);font-size:.68rem;line-height:1.15;text-align:center;font-weight:600;flex-shrink:0;padding-top:1px}
+
+/* Master-Detail Side Panel */
+.side-panel{width:clamp(290px,36vw,370px);flex-shrink:0;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.wrap.split-v .side-panel{width:100%;height:42%;border-left:none;border-top:1px solid var(--line)}
+.sp-head{padding:10px 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;flex-shrink:0;background:var(--card)}
+.sp-head-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sp-head-title{min-width:0}
+.sp-head-title b{display:block;font-size:.98rem;line-height:1.2}
+.sp-head-title span{display:block;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:1px}
+.sp-chips{display:flex;flex-wrap:wrap;gap:4px}
+.sp-chip{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:700}
+.sp-scroll{flex:1;min-height:0;overflow-y:auto;padding:10px 12px;-webkit-overflow-scrolling:touch}
+.sp-foot{padding:9px 12px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card);display:flex;gap:8px;flex-shrink:0}
+.sp-foot button{flex:1;min-height:38px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+
+/* Anonymized Case Cards */
+.card{background:var(--surface-card);border:1px solid var(--line);border-left:5px solid #999;border-radius:10px;padding:8px 10px;margin-bottom:7px;min-width:0}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
+.card-title{font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums}
+.card-badges{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+.b-3d{font-size:.68rem;font-weight:800;padding:1.5px 6px;border-radius:999px;background:var(--eam-grad);color:#fff;letter-spacing:.02em}
+.b-2d{font-size:.68rem;font-weight:600;padding:1.5px 6px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+.b-hard{font-size:.68rem;font-weight:800;padding:1.5px 6px;border-radius:999px;background:var(--hard-bg);border:1px solid var(--hard-line);color:var(--hard)}
+.card-tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{display:inline-flex;align-items:center;font-size:.76rem;padding:2px 8px;border-radius:999px;font-weight:700;line-height:1.25}
+.tag.inf{border:1px dashed rgba(0,0,0,.35)}
+:root[data-theme="dark"] .tag.inf{border-color:rgba(255,255,255,.45)}
+.card-details{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.dtag{display:inline-flex;align-items:center;font-size:.7rem;font-weight:600;padding:1.5px 7px;border-radius:6px;background:var(--card);border:1px solid var(--line);color:var(--text)}
+.dtag.hard{background:var(--hard-bg);border-color:var(--hard-line);color:var(--hard)}
+.card-src{font-size:.68rem;color:var(--muted);margin-top:4px}
+
+.dayhead{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:700;padding:6px 2px}
+.dayhead-r{display:inline-flex;align-items:center;gap:4px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.daycol{background:var(--daycol);border-radius:10px;padding:4px 6px 6px;min-height:180px;min-width:0}
+.daycol.today{background:rgba(var(--accent-rgb),.14)}
+.listview{max-width:760px;margin:0 auto}
+.listday{margin-bottom:12px}
+.listday .dayhead{border-bottom:1px solid var(--line);margin-bottom:7px;padding:6px 4px}
+.empty{color:var(--muted);font-size:.9rem;padding:16px 0;text-align:center}
+
+/* Modal */
+body.modal-open{overflow:hidden}
+.overlay{position:fixed;inset:0;background:var(--overlay-bg);display:none;align-items:flex-start;justify-content:center;z-index:30;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(20px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px))}
+.overlay.show{display:flex}
+.modal{background:var(--surface-card);border:1px solid var(--line);border-radius:14px;width:100%;max-width:500px;padding:16px 18px;box-shadow:0 10px 40px rgba(0,0,0,.32)}
+.modal h2{margin:0 0 10px;font-size:1.15rem}
+.mhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.mhead h2{margin:0;min-width:0;line-height:1.25}
+.mhead-sub{font-size:.82rem;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.mclose{flex-shrink:0;width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;color:var(--muted);font-size:1.05rem;line-height:1}
+.mclose:hover{color:var(--text)}
+.yearrow{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 10px}
+.yearrow b{font-size:1.2rem;min-width:60px;text-align:center}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.months button{padding:10px 0}
+.months button.cur{background:var(--accent);color:#fff;border-color:var(--accent)}
+.months button.now{border:2px solid var(--accent)}
+.jumpday{display:flex;gap:8px}
+.jumpday input{flex:1}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:.86rem;margin-top:4px;line-height:1.45}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--toast-bg);color:var(--toast-text);padding:9px 16px;border-radius:999px;display:none;z-index:45;max-width:90vw;font-size:.9rem;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.loading{position:fixed;inset:0;background:var(--loading-bg);display:none;align-items:center;justify-content:center;z-index:40;font-weight:600}
+hr{border:none;border-top:1px solid var(--line);margin:12px 0}
+.copy-ta{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.82rem;line-height:1.45;resize:vertical}
+
+@media (max-width:1080px){
+  header{min-height:calc(46px + env(safe-area-inset-top))}
+  .h-row{min-height:46px}
+  .cell{border-right:none;padding:2px 1.5px;gap:1.5px}
+  .top{padding:0 2px;height:1.3em}
+  .dnum{font-size:.78rem;width:1.5em;height:1.5em}
+  .cnt-3d,.count{font-size:.6rem;padding:0 4px}
+  .pills{gap:1.5px}
+  .pill{font-size:.66rem;line-height:1.22;padding:1px 4px;letter-spacing:-.015em}
+  .pill-cnt{font-size:.62rem}
+  .more{font-size:.62rem}
+}
+@media (max-width:739px){
+  .h-nav-btn{display:none}
+  .views{display:none}
+  .count{display:none}
+  .pill-cnt{display:none}
+  .hard-dot{width:4.5px;height:4.5px}
+  .week{grid-template-columns:1fr}
+  .daycol{min-height:0}
+  .overlay{padding:calc(10px + env(safe-area-inset-top,0px)) calc(8px + env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) calc(8px + env(safe-area-inset-left,0px))}
+  .modal{padding:14px 12px;border-radius:12px}
+  .mclose{width:38px;height:38px}
+  .actions button{min-height:42px;flex:1 1 auto}
+}
+@media (max-width:520px) and (max-height:700px){
+  header{min-height:calc(42px + env(safe-area-inset-top))}
+  .h-row{min-height:42px}
+  .h-sub{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="h-row">
+    <div class="h-left">
+      <button id="menuBtn" class="icon-btn menu-btn" type="button" title="Menu &amp; Cài đặt" aria-label="Menu">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <button id="prevBtn" class="h-nav-btn" type="button" title="Trước">◀</button>
+      <div class="h-title" id="titleWrap" title="Bấm để chọn tháng / ngày">
+        <h1 id="title"></h1>
+        <div class="h-sub" id="hSub">KTV 3D · Ẩn danh BN</div>
+      </div>
+      <button id="nextBtn" class="h-nav-btn" type="button" title="Sau">▶</button>
+    </div>
+    <div class="views" id="views">
+      <button data-v="month">Tháng</button><button data-v="week">Tuần</button><button data-v="list">Danh sách</button>
+    </div>
+    <div class="h-right">
+      <button id="todayBtn" class="today-btn" type="button">Hôm nay</button>
+      <button id="only3dBtn" class="eambtn" type="button" title="Chỉ hiện các ca cần Electroanatomic Mapping (3D)">★ 3D <b id="cnt3d">0</b></button>
+      <button id="splitBtn" class="split-btn" type="button" title="Bật / tắt cột chi tiết bên phải">◫ 2 cột</button>
+      <button id="vsplitBtn" class="split-btn" type="button" title="Chia trên / dưới">⬓ Chia đôi</button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-ov" id="drawerOv">
+  <aside class="drawer" id="drawer" aria-label="Menu điều hướng và cài đặt">
+    <div class="drawer-head">
+      <div><b>Lịch EP · KTV 3D</b><small>Chỉ đọc · Ẩn danh bệnh nhân</small></div>
+      <button id="drawerClose" class="icon-btn" type="button" aria-label="Đóng menu">✕</button>
+    </div>
+    <div>
+      <div class="drawer-lbl">Chế độ xem</div>
+      <div class="drawer-views" id="drawerViews">
+        <button data-v="month">Tháng</button>
+        <button data-v="week">Tuần</button>
+        <button data-v="list">Danh sách</button>
+      </div>
+    </div>
+    <div class="drawer-sec">
+      <div class="drawer-lbl-row">
+        <span class="drawer-lbl">Lọc thủ thuật</span>
+        <button id="drawerClearProc" class="drawer-link" type="button">Bỏ lọc</button>
+      </div>
+      <div class="drawer-procs" id="drawerProcs"></div>
+    </div>
+    <div class="drawer-sec">
+      <div class="drawer-lbl">Hiển thị</div>
+      <div class="drawer-row">
+        <span>Cỡ chữ</span>
+        <div class="fgroup">
+          <button id="fontDec" type="button" title="Giảm cỡ chữ">A-</button>
+          <span id="fontVal">14px</span>
+          <button id="fontInc" type="button" title="Tăng cỡ chữ">A+</button>
+        </div>
+      </div>
+      <button id="themeBtn" class="drawer-btn" type="button" title="Đổi giao diện Sáng / Tối">🌙 Giao diện Tối</button>
+    </div>
+    <div class="drawer-sec">
+      <button id="copyMonthBtn" class="drawer-btn" type="button" title="Copy tóm tắt lịch 3D của kỳ đang xem">📋 Copy lịch 3D tháng này</button>
+      <button id="refreshBtn" class="drawer-btn" type="button" title="Cập nhật dữ liệu mới nhất">↻ Cập nhật dữ liệu mới nhất</button>
+    </div>
+    <div class="drawer-foot" id="me"></div>
+  </aside>
+</div>
+
+<div class="fbanner" id="filterBanner" hidden></div>
+<div class="wrap" id="main"></div>
+
+<div class="overlay" id="ov"><div class="modal" id="modal"></div></div>
+<div class="loading" id="loading">Đang tải lịch…</div>
+<div class="toast" id="toast"></div>
+
+<script>
+function showError(msg) {
+  var el = document.getElementById('errBox');
+  if (!el) { el = document.createElement('div'); el.id = 'errBox'; el.className = 'errbox'; document.body.insertBefore(el, document.body.firstChild); }
+  el.textContent = msg;
+}
+window.addEventListener('error', function (e) { window.__err = 1; showError('Lỗi giao diện: ' + e.message); });
+window.addEventListener('unhandledrejection', function (e) { showError('Lỗi: ' + (e.reason && e.reason.message ? e.reason.message : e.reason)); });
+</script>
+
+<script>
+const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxEPcCnNXlsfrWa-sTxLouN5Pkr9JJD5jn7c7vwuyrHNS8u9ejgS3x9WBqv9J1NxOE/exec';
+const TOKEN_KEY = 'lhct_ktv_token';
+const CACHE_KEY = 'lhct_ktv_cache_v1';
+const FONT_STEPS = [12, 13, 14, 16, 18];
+const HARD_DETAILS = new Set(['AF dai dẳng', 'AFL không điển hình', 'Cạnh His / Vách', 'Vị trí khó']);
+const EXTRA_COLORS = {
+  'AF': '#8b67c9', 'AFL': '#7c3aed', 'AT': '#a855f7',
+  'PVC': '#2a4fba', 'VT': '#1d4ed8', '3D': '#6366f1'
+};
+const PROC_ORDER = ['AFL/AF', 'AF', 'AFL', 'AT', 'PVC/VT', 'PVC', 'VT', '3D', 'SVT', 'Pacemaker', 'EPS', 'Sốc điện chuyển nhịp'];
+
+const S = {
+  view: 'month', cur: new Date(), data: {},
+  init: { procedures: [], myName: '', email: '', role: '' },
+  procMap: {}, procRank: {},
+  only3D: false, selected: new Set(),
+  loadedFrom: '', loadedTo: '', lastSync: 0,
+  theme: 'light', font: 14,
+  selectedDay: '',
+  duoSplit: true, deskSplit: true, duoVSplit: false,
+  drawerOpen: false, lastSwipeAt: 0, pillCap: null, navBound: false
+};
+let loadSeq = 0, lastLayout = '';
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+const key = (y, m, d) => `${y}-${pad(m)}-${pad(d)}`;
+const kOf = d => key(d.getFullYear(), d.getMonth() + 1, d.getDate());
+const fromK = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const monday = d => addDays(startOfDay(d), -((d.getDay() + 6) % 7));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+const fmtVN = k => { const d = fromK(k); return `${WD[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`; };
+S.selectedDay = kOf(new Date());
+
+function wideRange(d) {
+  const s = new Date(d.getFullYear(), d.getMonth() - 12, 1);
+  const e = new Date(d.getFullYear(), d.getMonth() + 13, 0);
+  return [kOf(s), kOf(e)];
+}
+function getStore(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function setStore(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function loading(on) { $('loading').style.display = on ? 'flex' : 'none'; }
+function toast(msg, ms) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(t._h);
+  t._h = setTimeout(() => { t.style.display = 'none'; }, ms || 2600);
+}
+function isGAS() { return typeof google !== 'undefined' && google.script && google.script.run; }
+
+async function callRaw(fn, ...args) {
+  if (isGAS()) {
+    return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args));
+  }
+  const resp = await fetch(GAS_API_URL, {
+    method: 'POST',
+    redirect: 'follow',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ fn, args })
+  });
+  if (!resp.ok) throw new Error('Lỗi kết nối máy chủ (HTTP ' + resp.status + ')');
+  const res = await resp.json();
+  if (!res || !res.ok) throw new Error((res && res.error) || 'Lỗi máy chủ');
+  return res.result;
+}
+async function call(fn, ...args) {
+  try { return await callRaw(fn, getStore(TOKEN_KEY) || S.token || '', ...args); }
+  catch (e) {
+    const m = String(e && e.message ? e.message : e);
+    if (m.includes('CAN_DANG_NHAP')) { logout(); throw new Error('Cần đăng nhập.'); }
+    if (m.includes('CHUA_CAP_QUYEN_KTV:')) {
+      const em = m.split('CHUA_CAP_QUYEN_KTV:')[1];
+      logout('Tài khoản ' + em + ' chưa có trong danh sách KTV (tab KTV). Liên hệ bác sĩ quản lý để cấp quyền hoặc đổi tài khoản Gmail khác.');
+      throw new Error('Tài khoản chưa được cấp quyền KTV.');
+    }
+    throw e;
+  }
+}
+function logout(msg) {
+  setStore(TOKEN_KEY, '');
+  setStore(CACHE_KEY, '');
+  S.token = ''; S.data = {}; S.loadedFrom = ''; S.loadedTo = '';
+  closeDrawer();
+  showLogin(msg || '');
+}
+async function showLogin(msg) {
+  let url = '';
+  try { url = await callRaw('getLoginUrl'); } catch (e) {}
+  if (url) {
+    try {
+      const ret = isGAS() ? (GAS_API_URL + '?page=ktv') : (location.origin + location.pathname);
+      const u = new URL(url);
+      u.searchParams.set('r', ret);
+      url = u.toString();
+    } catch (e) {}
+  }
+  $('modal').innerHTML = `<h2 id="loginBox">Đăng nhập KTV 3D</h2>
+    <div class="hint">Đăng nhập bằng tài khoản Google (Gmail) đã đăng ký trong danh sách KTV để xem lịch Mapping 3D ẩn danh.</div>
+    ${msg ? `<div class="hint" style="color:var(--danger);margin-top:8px;font-weight:600">${esc(msg)}</div>` : ''}
+    <div class="actions">${url ? `<a href="${esc(url)}" target="_top"><button class="eam-pri">Đăng nhập bằng Google</button></a>` : '<span class="hint">Người quản lý chưa cấu hình LOGIN_URL.</span>'}</div>`;
+  showModal();
+}
+
+function normTxt(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();
+}
+function colorOf(name) {
+  return S.procMap[name] || EXTRA_COLORS[name] || '#64748b';
+}
+function textOn(hex) {
+  const clean = String(hex || '#64748b').replace('#', '');
+  if (!/^[0-9a-f]{6}$/i.test(clean)) return '#fff';
+  const n = parseInt(clean, 16);
+  return (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) > 165 ? '#1b1f24' : '#fff';
+}
+function is3DTagName(name) {
+  const u = String(name || '');
+  const n = normTxt(u);
+  return /(^|[^A-Za-z0-9À-ỹ])(af|afl|afib|aflutter|pvc|pvcs|3d|eam|mapping|carto|ensite|rhythmia)(?=$|[^A-Za-z0-9À-ỹ])/i.test(u) ||
+    /(^|[^A-Za-z0-9À-ỹ])(AT|VT|NSVT|SMVT|ILVT)(?=$|[^A-Za-z0-9À-ỹ])/.test(u) ||
+    /rung\s*nhi|cuong\s*nhi|nhip\s*nhanh\s*nhi|ngoai\s*tam\s*thu|nhip\s*nhanh\s*that/.test(n);
+}
+function sortTagList(arr) {
+  return (arr || []).slice().sort((a, b) => {
+    const ia = PROC_ORDER.indexOf(a), ib = PROC_ORDER.indexOf(b);
+    const ra = ia >= 0 ? ia : (a in S.procRank ? 50 + S.procRank[a] : 999);
+    const rb = ib >= 0 ? ib : (b in S.procRank ? 50 + S.procRank[b] : 999);
+    return ra - rb;
+  });
+}
+function allTagsOf(c) {
+  return (c.procs || []).concat(c.inferred || []);
+}
+function primaryTagOf(c) {
+  const base = sortTagList(c.procs).filter(p => normTxt(p) !== '3d');
+  const inf = sortTagList(c.inferred).filter(p => normTxt(p) !== '3d');
+  if (c.is3D && inf.length && (!base.length || !is3DTagName(base[0]))) {
+    return { name: inf[0], inferred: true };
+  }
+  return { name: base[0] || inf[0] || 'Khác', inferred: !base.length && inf.length > 0 };
+}
+function visible(list) {
+  const arr = list || [];
+  return arr.filter(c => {
+    if (S.only3D && !c.is3D) return false;
+    if (S.selected.size && !allTagsOf(c).some(t => S.selected.has(t))) return false;
+    return true;
+  });
+}
+function summarizeProcs(list) {
+  const map = {};
+  (list || []).forEach(c => {
+    const pt = primaryTagOf(c);
+    const k = pt.name;
+    if (!map[k]) map[k] = { name: k, count: 0, is3D: false, inferred: false, hasHard: false };
+    map[k].count++;
+    if (c.is3D) map[k].is3D = true;
+    if (pt.inferred || (c.inferred && c.inferred.length)) map[k].inferred = true;
+    if (c.difficulty === 'high') map[k].hasHard = true;
+  });
+  return Object.values(map).sort((a, b) => {
+    if (a.is3D !== b.is3D) return a.is3D ? -1 : 1;
+    if (a.hasHard !== b.hasHard) return a.hasHard ? -1 : 1;
+    const ia = PROC_ORDER.indexOf(a.name), ib = PROC_ORDER.indexOf(b.name);
+    return (ia >= 0 ? ia : 99) - (ib >= 0 ? ib : 99);
+  });
+}
+
+function layoutMode() {
+  if (S.view !== 'month') return 'normal';
+  const w = typeof window !== 'undefined' ? window.innerWidth : 1200;
+  if (w > 1080) return S.deskSplit ? 'split-h' : 'desktop';
+  if (w >= 740) return S.duoSplit ? 'split-h' : 'full';
+  if (w >= 521) return S.duoVSplit ? 'split-v' : 'full';
+  return 'mobile';
+}
+function applyTheme(t) {
+  S.theme = t === 'dark' ? 'dark' : 'light';
+  if (S.theme === 'dark') document.documentElement.dataset.theme = 'dark';
+  else delete document.documentElement.dataset.theme;
+  setStore('lhct_ktv_theme', S.theme);
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.setAttribute('content', S.theme === 'dark' ? '#141920' : '#6366f1');
+  if ($('themeBtn')) $('themeBtn').textContent = S.theme === 'dark' ? '☀️ Giao diện Sáng' : '🌙 Giao diện Tối';
+}
+function applyFont(px, showMsg) {
+  S.font = FONT_STEPS.indexOf(px) >= 0 ? px : 14;
+  document.documentElement.style.setProperty('--base-fs', S.font + 'px');
+  setStore('lhct_ktv_font', String(S.font));
+  if ($('fontDec')) $('fontDec').disabled = S.font <= FONT_STEPS[0];
+  if ($('fontInc')) $('fontInc').disabled = S.font >= FONT_STEPS[FONT_STEPS.length - 1];
+  if ($('fontVal')) $('fontVal').textContent = S.font + 'px';
+  S.pillCap = null;
+  if (showMsg) toast(`Cỡ chữ: ${S.font}px`, 1200);
+  if (S.view === 'month' && $('main') && $('main').innerHTML) renderMonth();
+}
+function stepFont(dir) {
+  const i = FONT_STEPS.indexOf(S.font);
+  const next = FONT_STEPS[Math.max(0, Math.min(FONT_STEPS.length - 1, (i < 0 ? 2 : i) + dir))];
+  if (next !== S.font) applyFont(next, true);
+}
+function openDrawer() { S.drawerOpen = true; $('drawerOv').classList.add('show'); }
+function closeDrawer() { S.drawerOpen = false; $('drawerOv').classList.remove('show'); }
+function syncViewButtons() {
+  document.querySelectorAll('#views button, #drawerViews button').forEach(b => b.classList.toggle('active', b.dataset.v === S.view));
+}
+
+function applyInit(init) {
+  S.init = init;
+  S.procMap = {}; S.procRank = {};
+  (init.procedures || []).forEach((p, i) => { S.procMap[p.name] = p.color; S.procRank[p.name] = i; });
+  const roleLbl = init.role === 'doctor' ? 'Xem thử (Bác sĩ)' : 'Whitelist KTV';
+  $('me').innerHTML = `<div class="drawer-foot-info"><b>${esc(init.myName || init.email || 'KTV')}</b><small>${esc(init.email ? init.email + ' · ' + roleLbl : roleLbl)}</small></div><a href="#" id="logoutBtn">Đăng xuất</a>`;
+  $('logoutBtn').onclick = e => { e.preventDefault(); logout('Đã đăng xuất.'); };
+}
+function saveLocalCache() {
+  if (!S.loadedFrom || !S.init.procedures) return;
+  setStore(CACHE_KEY, JSON.stringify({
+    init: { myName: S.init.myName, email: S.init.email, role: S.init.role, procedures: S.init.procedures },
+    data: S.data, from: S.loadedFrom, to: S.loadedTo
+  }));
+}
+
+function rangeOf() {
+  const c = startOfDay(S.cur);
+  if (S.view === 'month') {
+    const s = monday(new Date(c.getFullYear(), c.getMonth(), 1));
+    const e = addDays(monday(new Date(c.getFullYear(), c.getMonth() + 1, 0)), 6);
+    return [s, e];
+  }
+  if (S.view === 'week') { const s = monday(c); return [s, addDays(s, 6)]; }
+  return [c, addDays(c, 29)];
+}
+function periodCases() {
+  const out = [];
+  if (S.view === 'month') {
+    const pre = `${S.cur.getFullYear()}-${pad(S.cur.getMonth() + 1)}-`;
+    Object.keys(S.data).forEach(k => { if (k.startsWith(pre)) out.push(...S.data[k]); });
+  } else {
+    const [s, e] = rangeOf(); const ks = kOf(s), ke = kOf(e);
+    Object.keys(S.data).forEach(k => { if (k >= ks && k <= ke) out.push(...S.data[k]); });
+  }
+  return out;
+}
+function setTitle(s, e) {
+  const f = d => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
+  $('title').textContent = S.view === 'month'
+    ? `Tháng ${S.cur.getMonth() + 1}/${S.cur.getFullYear()}`
+    : `${f(s)} – ${f(e)}/${e.getFullYear()}`;
+}
+function shift(dir) {
+  const c = S.cur;
+  if (S.view === 'month') S.cur = new Date(c.getFullYear(), c.getMonth() + dir, 1);
+  else S.cur = addDays(c, dir * (S.view === 'week' ? 7 : 30));
+  load();
+}
+function setView(v) {
+  S.view = v;
+  setStore('lhct_ktv_view', v);
+  syncViewButtons();
+  load();
+}
+
+async function start() {
+  applyTheme(getStore('lhct_ktv_theme') || 'light');
+  applyFont(Number(getStore('lhct_ktv_font')) || 14, false);
+  S.only3D = getStore('lhct_ktv_only3d') === '1';
+  S.duoSplit = getStore('lhct_ktv_duo_split') !== '0';
+  S.deskSplit = getStore('lhct_ktv_desk_split') !== '0';
+  S.duoVSplit = getStore('lhct_ktv_duo_vsplit') === '1';
+  const v = getStore('lhct_ktv_view'); if (['month', 'week', 'list'].includes(v)) S.view = v;
+  try { JSON.parse(getStore('lhct_ktv_selected') || '[]').forEach(x => S.selected.add(x)); } catch (e) {}
+
+  $('themeBtn').onclick = () => applyTheme(S.theme === 'dark' ? 'light' : 'dark');
+  $('fontDec').onclick = () => stepFont(-1);
+  $('fontInc').onclick = () => stepFont(1);
+  $('menuBtn').onclick = openDrawer;
+  $('drawerClose').onclick = closeDrawer;
+  $('drawerOv').onclick = e => { if (e.target.id === 'drawerOv') closeDrawer(); };
+  $('prevBtn').onclick = () => shift(-1);
+  $('nextBtn').onclick = () => shift(1);
+  $('todayBtn').onclick = () => { S.cur = new Date(); S.selectedDay = kOf(S.cur); load(); };
+  $('only3dBtn').onclick = () => {
+    S.only3D = !S.only3D;
+    setStore('lhct_ktv_only3d', S.only3D ? '1' : '0');
+    S.pillCap = null;
+    render();
+    toast(S.only3D ? 'Đang lọc: Chỉ ca Mapping 3D' : 'Hiện tất cả các ca', 1500);
+  };
+  $('drawerClearProc').onclick = () => { S.selected.clear(); setStore('lhct_ktv_selected', '[]'); S.pillCap = null; render(); };
+  $('copyMonthBtn').onclick = () => { closeDrawer(); openCopyPreview(buildPeriodText(), S.view === 'month' ? `Lịch KTV 3D · Tháng ${S.cur.getMonth() + 1}/${S.cur.getFullYear()}` : 'Lịch KTV 3D'); };
+  $('refreshBtn').onclick = () => { closeDrawer(); load(true, true); };
+  document.querySelectorAll('#views button, #drawerViews button').forEach(b => b.onclick = () => { closeDrawer(); setView(b.dataset.v); });
+  $('splitBtn').onclick = () => {
+    const w = window.innerWidth;
+    if (w > 1080) { S.deskSplit = !S.deskSplit; setStore('lhct_ktv_desk_split', S.deskSplit ? '1' : '0'); }
+    else { S.duoSplit = !S.duoSplit; setStore('lhct_ktv_duo_split', S.duoSplit ? '1' : '0'); }
+    S.pillCap = null;
+    render();
+  };
+  $('vsplitBtn').onclick = () => {
+    S.duoVSplit = !S.duoVSplit;
+    setStore('lhct_ktv_duo_vsplit', S.duoVSplit ? '1' : '0');
+    S.pillCap = null;
+    render();
+  };
+  $('titleWrap').onclick = openJump;
+  if (!S.navBound) { S.navBound = true; bindNav(); }
+  $('ov').onclick = e => { if (e.target.id === 'ov' && !$('loginBox')) closeModal(); };
+
+  let t = '';
+  if (typeof google !== 'undefined' && google.script && google.script.url) {
+    t = await new Promise(res => { try { google.script.url.getLocation(loc => res((loc && loc.parameter && loc.parameter.t) || '')); } catch (e) { res(''); } });
+  } else {
+    try {
+      const u = new URL(location.href);
+      t = u.searchParams.get('t') || '';
+      if (t && window.history && history.replaceState) {
+        u.searchParams.delete('t');
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      }
+    } catch (e) {}
+  }
+  if (t) { setStore(TOKEN_KEY, t); S.token = t; }
+  if (!(getStore(TOKEN_KEY) || S.token)) return showLogin('');
+
+  syncViewButtons();
+
+  let hasCache = false;
+  try {
+    const cached = JSON.parse(getStore(CACHE_KEY) || 'null');
+    if (cached && cached.init && cached.data) {
+      applyInit(cached.init);
+      S.data = cached.data;
+      S.loadedFrom = cached.from || '';
+      S.loadedTo = cached.to || '';
+      const [s, e] = rangeOf(); setTitle(s, e);
+      render();
+      hasCache = true;
+    }
+  } catch (e) {}
+
+  const [ws, we] = wideRange(S.cur);
+  if (!hasCache) { const [s, e] = rangeOf(); setTitle(s, e); loading(true); }
+  const timer = setTimeout(() => { if (!hasCache) showError('Máy chủ chưa phản hồi sau 25 giây. Thử tải lại trang.'); }, 25000);
+  try {
+    const res = await call('getTechBootstrap', ws, we);
+    clearTimeout(timer);
+    if (!res || !res.configured) return showError('Chưa chạy hàm setup() trong Apps Script.');
+    applyInit(res);
+    S.data = res.data || {};
+    S.loadedFrom = ws; S.loadedTo = we; S.lastSync = Date.now();
+    saveLocalCache();
+    const [s, e] = rangeOf(); setTitle(s, e);
+    render();
+  } catch (e) {
+    clearTimeout(timer);
+    showError('Lỗi khi tải dữ liệu: ' + (e && e.message ? e.message : e));
+  } finally {
+    loading(false);
+  }
+}
+
+async function load(force, showIndicator) {
+  const [s, e] = rangeOf();
+  setTitle(s, e);
+  const ks = kOf(s), ke = kOf(e);
+  if (!force && S.loadedFrom && ks >= S.loadedFrom && ke <= S.loadedTo) { render(); return; }
+  if (!force && S.loadedFrom) render();
+  const [ws, we] = wideRange(S.cur);
+  const my = ++loadSeq;
+  const needOverlay = !!showIndicator || (!force && !S.loadedFrom);
+  if (needOverlay) loading(true);
+  try {
+    const d = await call('getTechRange', ws, we);
+    if (my !== loadSeq) return;
+    S.data = d || {};
+    S.loadedFrom = ws; S.loadedTo = we; S.lastSync = Date.now();
+    saveLocalCache();
+    render();
+    if (showIndicator) toast('Đã cập nhật dữ liệu mới nhất ✓', 2000);
+  } catch (err) {
+    if (needOverlay) showError('Lỗi tải dữ liệu: ' + (err && err.message ? err.message : err));
+  } finally {
+    if (my === loadSeq && needOverlay) loading(false);
+  }
+}
+
+function syncSplitButtons() {
+  const sb = $('splitBtn'), vsb = $('vsplitBtn');
+  const w = typeof window !== 'undefined' ? window.innerWidth : 1200;
+  const isMonth = S.view === 'month';
+  if (sb) {
+    const showH = isMonth && w >= 740;
+    sb.style.display = showH ? 'inline-flex' : 'none';
+    const activeH = w > 1080 ? S.deskSplit : S.duoSplit;
+    sb.classList.toggle('active', activeH);
+    sb.textContent = activeH ? '◫ 2 cột' : '□ Toàn lịch';
+  }
+  if (vsb) {
+    const showV = isMonth && w >= 521 && w < 740;
+    vsb.style.display = showV ? 'inline-flex' : 'none';
+    vsb.classList.toggle('active', S.duoVSplit);
+    vsb.textContent = S.duoVSplit ? '⬓ Chia đôi' : '□ Toàn lịch';
+  }
+}
+
+function renderStatsAndDrawer() {
+  const cases = periodCases();
+  const cnt3D = cases.filter(c => c.is3D).length;
+  const cntHard = cases.filter(c => c.difficulty === 'high').length;
+  if ($('hSub')) {
+    $('hSub').textContent = `KTV 3D · ${cnt3D} ca 3D / ${cases.length} ca` + (cntHard ? ` · ${cntHard} khó` : '');
+  }
+  if ($('cnt3d')) $('cnt3d').textContent = String(cnt3D);
+  if ($('only3dBtn')) $('only3dBtn').classList.toggle('active', S.only3D);
+
+  const counts = {};
+  cases.forEach(c => {
+    const seen = new Set();
+    allTagsOf(c).forEach(t => { if (!seen.has(t)) { seen.add(t); counts[t] = (counts[t] || 0) + 1; } });
+  });
+  const names = PROC_ORDER.filter(p => counts[p]);
+  Object.keys(counts).forEach(p => { if (names.indexOf(p) < 0) names.push(p); });
+  S.selected.forEach(p => { if (names.indexOf(p) < 0) names.push(p); });
+
+  const dp = $('drawerProcs');
+  if (dp) {
+    dp.innerHTML = names.length
+      ? names.map(p => {
+          const on = S.selected.has(p), col = colorOf(p);
+          return `<button type="button" class="dp-row ${on ? 'on' : ''}" data-dp="${esc(p)}">
+            <span class="dp-left"><span class="dp-dot" style="background:${col}"></span><span class="dp-name">${esc(p)}</span></span>
+            <span class="dp-cnt">${counts[p] || 0}</span>
+          </button>`;
+        }).join('')
+      : '<div class="hint" style="margin:0">Chưa có ca nào trong kỳ này.</div>';
+    dp.querySelectorAll('[data-dp]').forEach(b => b.onclick = () => {
+      const p = b.dataset.dp;
+      if (S.selected.has(p)) S.selected.delete(p);
+      else S.selected.add(p);
+      setStore('lhct_ktv_selected', JSON.stringify([...S.selected]));
+      S.pillCap = null;
+      render();
+    });
+  }
+
+  const fb = $('filterBanner');
+  if (fb) {
+    const hasSel = S.selected.size > 0;
+    fb.hidden = !hasSel;
+    if (!hasSel) fb.innerHTML = '';
+    else {
+      const pills = [...S.selected].map(p => {
+        const bg = colorOf(p);
+        return `<span class="fb-pill" style="background:${bg};color:${textOn(bg)}">${esc(p)}</span>`;
+      }).join('');
+      fb.innerHTML = `<div class="fb-pills"><span class="fb-lbl">Đang lọc:</span>${pills}</div>
+        <div class="fb-acts"><button type="button" class="fb-clear" id="fb_clear">✕ Bỏ lọc</button></div>`;
+      $('fb_clear').onclick = () => { S.selected.clear(); setStore('lhct_ktv_selected', '[]'); S.pillCap = null; render(); };
+    }
+  }
+}
+
+function render() {
+  document.body.classList.toggle('month-lock', S.view === 'month');
+  lastLayout = layoutMode();
+  syncSplitButtons();
+  renderStatsAndDrawer();
+  ({ month: renderMonth, week: renderWeek, list: renderList })[S.view]();
+  if (S.view !== 'month') $('main').className = 'wrap';
+}
+
+function groupPillHtml(it) {
+  const col = colorOf(it.name);
+  const label = (it.is3D ? '★ ' : '') + it.name + (it.inferred ? '*' : '');
+  return `<div class="pill" style="background:${col};color:${textOn(col)}" title="${esc(label + ' ×' + it.count)}">
+    <span class="pill-l">${it.hasHard ? '<span class="hard-dot"></span>' : ''}<span class="pill-txt">${esc(label)}</span></span>
+    <span class="pill-cnt">×${it.count}</span>
+  </div>`;
+}
+
+function caseCardHtml(c, idx) {
+  const pt = primaryTagOf(c);
+  const col = colorOf(pt.name);
+  const tags = (c.procs || []).map(p => {
+    const bg = colorOf(p);
+    return `<span class="tag" style="background:${bg};color:${textOn(bg)}">${esc(p)}</span>`;
+  }).concat((c.inferred || []).map(p => {
+    const bg = colorOf(p);
+    return `<span class="tag inf" style="background:${bg};color:${textOn(bg)}">${esc(p)}*</span>`;
+  })).join('');
+  const dets = (c.details || []).map(d =>
+    `<span class="dtag ${HARD_DETAILS.has(d) ? 'hard' : ''}">${esc(d)}</span>`
+  ).join('');
+  const badges = (c.is3D ? '<span class="b-3d">3D</span>' : '<span class="b-2d">2D / Thiết bị</span>') +
+    (c.difficulty === 'high' ? '<span class="b-hard">Khó</span>' : '');
+  const hasAuto = (c.inferred && c.inferred.length > 0) || (c.details && c.details.length > 0);
+  return `<div class="card" style="border-left-color:${col}">
+    <div class="card-top"><span class="card-title">Ca #${idx}</span><span class="card-badges">${badges}</span></div>
+    <div class="card-tags">${tags || '<span class="tag">—</span>'}</div>
+    ${dets ? `<div class="card-details">${dets}</div>` : ''}
+    ${hasAuto ? '<div class="card-src">* Tự lọc từ ghi chú/tên ca (đã ẩn nội dung gốc)</div>' : ''}
+  </div>`;
+}
+
+function pillCapKey(weeks) {
+  const w = typeof window !== 'undefined' ? window.innerWidth : 1200;
+  const h = typeof window !== 'undefined' ? window.innerHeight : 800;
+  return `${weeks}|${S.font}|${layoutMode()}|${S.only3D ? 1 : 0}|${S.selected.size > 0 ? 1 : 0}|${w}x${h}`;
+}
+function fitMonthPills(capKey) {
+  if (S.view !== 'month') return;
+  const cells = Array.from($('main').querySelectorAll('.cell'));
+  const sampleCell = cells.find(c => c.querySelector('.pills .pill'));
+  if (!sampleCell) return;
+  const samplePillsEl = sampleCell.querySelector('.pills');
+  const firstPill = samplePillsEl && samplePillsEl.querySelector('.pill');
+  if (!samplePillsEl || !firstPill) return;
+  const avail = samplePillsEl.clientHeight;
+  if (avail <= 0) return;
+  const ph = (firstPill.offsetHeight || 16) + 2;
+  const noMore = Math.max(1, Math.floor((avail + 2) / ph));
+  const withMore = Math.max(1, Math.floor((avail - 13 + 2) / ph));
+  if (capKey) S.pillCap = { key: capKey, noMore, withMore };
+
+  cells.forEach(cell => {
+    const pillsEl = cell.querySelector('.pills');
+    const moreEl = cell.querySelector('.more');
+    if (!pillsEl) return;
+    const pills = pillsEl.querySelectorAll('.pill');
+    if (!pills.length) { if (moreEl) moreEl.hidden = true; return; }
+    const total = Number(cell.dataset.total || pills.length);
+    const show = total <= noMore && pills.length <= noMore ? pills.length : Math.min(pills.length, withMore);
+    for (let idx = 0; idx < pills.length; idx++) pills[idx].hidden = idx >= show;
+    if (moreEl) {
+      if (total > show) { moreEl.textContent = `+${total - show}`; moreEl.hidden = false; }
+      else moreEl.hidden = true;
+    }
+  });
+}
+
+function renderMonth() {
+  const mode = layoutMode();
+  const isSplit = mode === 'split-h' || mode === 'split-v';
+  const [s, e] = rangeOf(); const curM = S.cur.getMonth(); const todayK = kOf(new Date());
+  const days = []; for (let d = new Date(s); d <= e; d = addDays(d, 1)) days.push(d);
+  const weeks = Math.max(4, Math.ceil(days.length / 7));
+  const capKey = pillCapKey(weeks);
+  const cap = S.pillCap && S.pillCap.key === capKey ? S.pillCap : null;
+
+  if (!S.selectedDay || S.selectedDay < kOf(s) || S.selectedDay > kOf(e)) {
+    S.selectedDay = (todayK >= kOf(s) && todayK <= kOf(e)) ? todayK : kOf(new Date(S.cur.getFullYear(), curM, 1));
+  }
+
+  let h = '<div class="cal-pane"><div class="weekdays">' + ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((x, idx) => `<div class="${idx >= 5 ? 'wk' : ''}">${x}</div>`).join('') + `</div><div class="grid" style="--weeks:${weeks}">`;
+  days.forEach((d, i) => {
+    const k = kOf(d), list = visible(S.data[k]), sum = summarizeProcs(list);
+    const n3d = list.filter(c => c.is3D).length, n = list.length, inM = d.getMonth() === curM;
+    const cls = ['cell', inM ? '' : 'other', n3d ? 'has-3d' : '', k === todayK ? 'today' : '', i % 7 >= 5 ? 'weekend' : '', isSplit && k === S.selectedDay ? 'selected' : ''].filter(Boolean).join(' ');
+    const badges = (n3d ? `<span class="cnt-3d">3D:${n3d}</span>` : '') + (n ? `<span class="count">${n}</span>` : '');
+    if (cap) {
+      const show = sum.length <= cap.noMore ? sum.length : Math.min(sum.length, cap.withMore);
+      h += `<div class="${cls}" data-k="${k}" data-total="${sum.length}"><div class="top"><span class="dnum">${d.getDate()}</span><span class="top-r">${badges}</span></div>
+        <div class="pills">${sum.slice(0, show).map(groupPillHtml).join('')}</div>${sum.length > show ? `<div class="more">+${sum.length - show}</div>` : ''}</div>`;
+    } else {
+      h += `<div class="${cls}" data-k="${k}" data-total="${sum.length}"><div class="top"><span class="dnum">${d.getDate()}</span><span class="top-r">${badges}</span></div>
+        <div class="pills">${sum.slice(0, 8).map(groupPillHtml).join('')}</div><div class="more" hidden></div></div>`;
+    }
+  });
+  h += '</div></div>';
+  if (isSplit) h += '<aside class="side-panel" id="sidePanel"></aside>';
+
+  $('main').className = 'wrap' + (mode === 'split-v' ? ' split-v' : '');
+  $('main').innerHTML = h;
+
+  $('main').querySelectorAll('.cell').forEach(el => el.onclick = () => {
+    if (Date.now() - S.lastSwipeAt < 380) return;
+    const k = el.dataset.k;
+    S.selectedDay = k;
+    if (isSplit) {
+      $('main').querySelectorAll('.cell.selected').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      renderSidePanel();
+    } else {
+      openDayModal(k);
+    }
+  });
+  if (isSplit) renderSidePanel();
+  if (!cap) {
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => fitMonthPills(capKey));
+    else fitMonthPills(capKey);
+  }
+}
+
+function renderSidePanel() {
+  const sp = $('sidePanel');
+  if (!sp) return;
+  const k = S.selectedDay || kOf(new Date());
+  const list = visible(S.data[k]);
+  const n3d = list.filter(c => c.is3D).length;
+  const nhard = list.filter(c => c.difficulty === 'high').length;
+  const sum = summarizeProcs(list);
+  const chips = sum.map(it => {
+    const col = colorOf(it.name);
+    return `<span class="sp-chip" style="background:${col};color:${textOn(col)}">${it.is3D ? '★ ' : ''}${esc(it.name)}${it.inferred ? '*' : ''} ×${it.count}</span>`;
+  }).join('');
+
+  sp.innerHTML = `<div class="sp-head">
+      <div class="sp-head-top">
+        <div class="sp-head-title">
+          <b>${fmtVN(k)}</b>
+          <span>${list.length} ca · ${n3d} ca 3D${nhard ? ` · ${nhard} ca khó` : ''}</span>
+        </div>
+      </div>
+      ${chips ? `<div class="sp-chips">${chips}</div>` : ''}
+    </div>
+    <div class="sp-scroll">${list.length ? list.map((c, i) => caseCardHtml(c, i + 1)).join('') : '<div class="empty">Không có ca phù hợp trong ngày này.</div>'}</div>
+    <div class="sp-foot"><button type="button" class="eam-pri" id="sp_copy">📋 Copy lịch ngày</button></div>`;
+  $('sp_copy').onclick = () => openCopyPreview(buildDayText(k), `Lịch KTV 3D · ${fmtVN(k)}`);
+}
+
+function openDayModal(k) {
+  const list = visible(S.data[k]);
+  const n3d = list.filter(c => c.is3D).length;
+  const nhard = list.filter(c => c.difficulty === 'high').length;
+  const sum = summarizeProcs(list);
+  const chips = sum.map(it => {
+    const col = colorOf(it.name);
+    return `<span class="sp-chip" style="background:${col};color:${textOn(col)}">${it.is3D ? '★ ' : ''}${esc(it.name)}${it.inferred ? '*' : ''} ×${it.count}</span>`;
+  }).join('');
+
+  $('modal').innerHTML = `<div class="mhead">
+      <div>
+        <h2>${fmtVN(k)}</h2>
+        <div class="mhead-sub">${list.length} ca · ${n3d} ca 3D${nhard ? ` · ${nhard} ca khó` : ''}</div>
+      </div>
+      <button type="button" class="mclose" id="m_x" aria-label="Đóng">✕</button>
+    </div>
+    ${chips ? `<div class="sp-chips" style="margin-bottom:10px">${chips}</div>` : ''}
+    <div>${list.length ? list.map((c, i) => caseCardHtml(c, i + 1)).join('') : '<div class="empty">Không có ca phù hợp trong ngày này.</div>'}</div>
+    <div class="actions">
+      <button type="button" class="eam-pri" id="m_copy">📋 Copy lịch ngày</button>
+      <button type="button" id="m_close">Đóng</button>
+    </div>`;
+  $('m_x').onclick = closeModal;
+  $('m_close').onclick = closeModal;
+  $('m_copy').onclick = () => openCopyPreview(buildDayText(k), `Lịch KTV 3D · ${fmtVN(k)}`);
+  showModal();
+}
+
+function renderWeek() {
+  const [s] = rangeOf(); const todayK = kOf(new Date()); let h = '<div class="week">';
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(s, i), k = kOf(d), list = visible(S.data[k]), n3d = list.filter(c => c.is3D).length;
+    h += `<div class="daycol ${k === todayK ? 'today' : ''}">
+      <div class="dayhead"><span>${WD[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}</span>
+      <span class="dayhead-r">${n3d ? `<span class="cnt-3d">3D:${n3d}</span>` : ''}${list.length ? `<span class="count">${list.length}</span>` : ''}</span></div>
+      ${list.length ? list.map((c, idx) => caseCardHtml(c, idx + 1)).join('') : '<div class="empty" style="font-size:.82rem">Trống</div>'}</div>`;
+  }
+  $('main').innerHTML = h + '</div>';
+}
+
+function renderList() {
+  const [s, e] = rangeOf(); let h = '<div class="listview">', any = false;
+  for (let d = new Date(s); d <= e; d = addDays(d, 1)) {
+    const k = kOf(d), list = visible(S.data[k]); if (!list.length) continue; any = true;
+    const n3d = list.filter(c => c.is3D).length;
+    h += `<div class="listday"><div class="dayhead"><span>${fmtVN(k)}</span>
+      <span class="dayhead-r">${n3d ? `<span class="cnt-3d">3D:${n3d}</span>` : ''}<span class="count">${list.length} ca</span></span></div>
+      ${list.map((c, idx) => caseCardHtml(c, idx + 1)).join('')}</div>`;
+  }
+  $('main').innerHTML = h + (any ? '' : '<div class="empty">Không có ca phù hợp trong 30 ngày này.</div>') + '</div>';
+}
+
+function buildDayText(k) {
+  const list = visible(S.data[k]);
+  const n3d = list.filter(c => c.is3D).length;
+  const nhard = list.filter(c => c.difficulty === 'high').length;
+  const lines = [`LỊCH EP KTV 3D · ${fmtVN(k).toUpperCase()}`, `Tổng: ${list.length} ca | 3D: ${n3d} ca${nhard ? ` | Khó: ${nhard} ca` : ''}`, ''];
+  if (!list.length) { lines.push('Không có ca phù hợp.'); return lines.join('\n'); }
+  list.forEach((c, i) => {
+    const tags = (c.procs || []).concat((c.inferred || []).map(p => p + '*')).join(' + ');
+    const prefix = c.is3D ? (c.difficulty === 'high' ? '[3D · Khó] ' : '[3D] ') : '';
+    const det = (c.details && c.details.length) ? ` (${c.details.join(', ')})` : '';
+    lines.push(`${i + 1}. ${prefix}${tags}${det}`);
+  });
+  return lines.join('\n');
+}
+function buildPeriodText() {
+  const isM = S.view === 'month';
+  let keys;
+  let title;
+  if (isM) {
+    const pre = `${S.cur.getFullYear()}-${pad(S.cur.getMonth() + 1)}-`;
+    keys = Object.keys(S.data).filter(k => k.startsWith(pre)).sort();
+    title = `THÁNG ${pad(S.cur.getMonth() + 1)}/${S.cur.getFullYear()}`;
+  } else {
+    const [s, e] = rangeOf(); const ks = kOf(s), ke = kOf(e);
+    keys = Object.keys(S.data).filter(k => k >= ks && k <= ke).sort();
+    title = `${pad(s.getDate())}/${pad(s.getMonth() + 1)} – ${pad(e.getDate())}/${pad(e.getMonth() + 1)}/${e.getFullYear()}`;
+  }
+  const lines = [`LỊCH EP KTV 3D · ${title}`, ''];
+  let total = 0, total3D = 0, totalHard = 0;
+  keys.forEach(k => {
+    const list = visible(S.data[k]);
+    if (!list.length) return;
+    const n3d = list.filter(c => c.is3D).length;
+    const nh = list.filter(c => c.difficulty === 'high').length;
+    total += list.length; total3D += n3d; totalHard += nh;
+    const sum = summarizeProcs(list).map(it => `${it.name}${it.inferred ? '*' : ''} ×${it.count}`).join(', ');
+    const d = fromK(k);
+    lines.push(`• ${WD[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}: ${list.length} ca (3D: ${n3d}${nh ? `, khó: ${nh}` : ''}) → ${sum}`);
+  });
+  lines.push('', `TỔNG: ${total} ca | 3D: ${total3D} ca${totalHard ? ` | Khó: ${totalHard} ca` : ''}`);
+  return lines.join('\n');
+}
+async function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
+  document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  return ok;
+}
+async function openCopyPreview(text, title) {
+  const ok = await copyText(text);
+  $('modal').innerHTML = `<div class="mhead">
+      <h2>${esc(title)}</h2>
+      <button type="button" class="mclose" id="m_x" aria-label="Đóng">✕</button>
+    </div>
+    <textarea class="copy-ta" id="cp_ta" readonly rows="10">${esc(text)}</textarea>
+    <div class="hint">${ok ? 'Đã tự động sao chép ✓ — sẵn sàng dán vào Zalo / Telegram.' : 'Không tự copy được, vui lòng bấm Sao chép lại hoặc chọn thủ công.'}</div>
+    <div class="actions">
+      <button type="button" class="eam-pri" id="cp_again">Sao chép lại</button>
+      <button type="button" id="cp_close">Đóng</button>
+    </div>`;
+  $('m_x').onclick = closeModal;
+  $('cp_close').onclick = closeModal;
+  $('cp_again').onclick = async () => {
+    const ok2 = await copyText($('cp_ta').value);
+    toast(ok2 ? 'Đã sao chép ✓' : 'Vui lòng bôi đen để copy', 2000);
+  };
+  showModal();
+  if (ok) toast('Đã copy tóm tắt lịch 3D ✓', 2200);
+}
+
+function openJump() {
+  let y = S.cur.getFullYear(); const curM = S.cur.getMonth(); const now = new Date();
+  const draw = () => {
+    $('modal').innerHTML = `<div class="mhead"><h2>Đi tới tháng / ngày</h2><button type="button" class="mclose" id="m_x" aria-label="Đóng">✕</button></div>
+      <div class="yearrow"><button id="jy_p" type="button">◀</button><b>${y}</b><button id="jy_n" type="button">▶</button></div>
+      <div class="months">${Array.from({ length: 12 }, (_, m) => `<button data-m="${m}" class="${y === S.cur.getFullYear() && m === curM ? 'cur' : ''} ${y === now.getFullYear() && m === now.getMonth() ? 'now' : ''}">T${m + 1}</button>`).join('')}</div>
+      <hr><div class="jumpday"><input id="jd" type="date" value="${S.selectedDay || kOf(S.cur)}"><button id="jd_go" class="primary" type="button">Xem ngày</button></div>`;
+    $('m_x').onclick = closeModal;
+    $('jy_p').onclick = () => { y--; draw(); };
+    $('jy_n').onclick = () => { y++; draw(); };
+    $('modal').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.cur = new Date(y, Number(b.dataset.m), 1); closeModal(); load(); });
+    $('jd_go').onclick = () => {
+      const v = $('jd').value;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(v)) {
+        S.cur = fromK(v); S.selectedDay = v; closeModal(); load();
+      }
+    };
+  };
+  draw();
+  showModal();
+}
+
+function showModal() { $('ov').classList.add('show'); $('ov').scrollTop = 0; document.body.classList.add('modal-open'); }
+function closeModal() { $('ov').classList.remove('show'); document.body.classList.remove('modal-open'); }
+
+function bindNav() {
+  document.addEventListener('keydown', e => {
+    if ($('ov').classList.contains('show')) { if (e.key === 'Escape' && !$('loginBox')) closeModal(); return; }
+    if (S.drawerOpen) { if (e.key === 'Escape') closeDrawer(); return; }
+    if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowLeft') shift(-1);
+    else if (e.key === 'ArrowRight') shift(1);
+    else if (e.key.toLowerCase() === 't') { S.cur = new Date(); S.selectedDay = kOf(S.cur); load(); }
+  });
+  const mainEl = $('main');
+  let tx = 0, ty = 0, tt = 0, axis = '', dragEl = null;
+  mainEl.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1 || $('ov').classList.contains('show') || S.drawerOpen || e.target.closest('.side-panel')) { axis = 'skip'; return; }
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); axis = '';
+    dragEl = S.view === 'month' ? mainEl.querySelector('.grid') : mainEl;
+  }, { passive: true });
+  mainEl.addEventListener('touchmove', e => {
+    if (axis === 'skip' || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty;
+    if (!axis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+      axis = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'x' : 'y';
+    }
+    if (axis === 'x') {
+      e.preventDefault();
+      if (dragEl) dragEl.style.transform = `translate3d(${Math.max(-90, Math.min(90, dx * 0.45))}px,0,0)`;
+    }
+  }, { passive: false });
+  const finishSwipe = e => {
+    if (dragEl) { dragEl.style.transform = ''; }
+    if (axis !== 'x') { axis = ''; dragEl = null; return; }
+    const touch = e.changedTouches && e.changedTouches[0];
+    const dx = touch ? touch.clientX - tx : 0;
+    const dt = Date.now() - tt;
+    S.lastSwipeAt = Date.now();
+    if (Math.abs(dx) >= 36 && dt < 1400) shift(dx < 0 ? 1 : -1);
+    axis = ''; dragEl = null;
+  };
+  mainEl.addEventListener('touchend', finishSwipe, { passive: true });
+  mainEl.addEventListener('touchcancel', finishSwipe, { passive: true });
+
+  let rt = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      S.pillCap = null;
+      if (layoutMode() !== lastLayout || S.view === 'month') render();
+      else syncSplitButtons();
+    }, 90);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && S.loadedFrom && Date.now() - S.lastSync > 60000) load(true, false);
+  });
+}
+
+start();
+</script>
+</body>
+</html>
