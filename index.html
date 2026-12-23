@@ -30,6 +30,7 @@
   --text:#1b1f24;--muted:#667080;
   --accent-rgb:11,107,203;--accent:rgb(var(--accent-rgb));
   --danger:#c62828;--danger-line:#f0c4c4;
+  --ktv-note:#e11d48;--ktv-note-bg:rgba(225,29,72,.08);--ktv-note-line:rgba(225,29,72,.35);
   --hover:#eef1f5;--card-hover:#f3f7fc;--daycol:#eef1f5;--input-bg:#fff;--summary-bg:#f8fafc;
   --count-bg:#475569;--weekend:#b45309;--fab:#16a34a;--overlay-bg:rgba(0,0,0,.38);
   --loading-bg:rgba(255,255,255,.55);--toast-bg:#222;--toast-text:#fff;
@@ -41,6 +42,7 @@
   --text:#eef2f6;--muted:#8b95a5;
   --accent-rgb:56,139,253;--accent:rgb(var(--accent-rgb));
   --danger:#f87171;--danger-line:#5c2828;
+  --ktv-note:#fb7185;--ktv-note-bg:rgba(244,63,94,.16);--ktv-note-line:rgba(251,113,133,.45);
   --hover:#212934;--card-hover:#202935;--daycol:#161c23;--input-bg:#12171d;--summary-bg:#131920;
   --count-bg:#3b4656;--weekend:#f59e0b;--fab:#76b900;--overlay-bg:rgba(0,0,0,.62);
   --loading-bg:rgba(15,20,25,.65);--toast-bg:#e6edf3;--toast-text:#111;
@@ -264,7 +266,8 @@ body.month-lock .wrap.split-v{flex-direction:column}
 .sp-scroll{flex:1;min-height:0;overflow-y:auto;padding:10px 12px;-webkit-overflow-scrolling:touch}
 .sp-foot{padding:9px 12px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card);display:flex;gap:8px;flex-shrink:0}
 .sp-foot button{flex:1;min-height:40px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.sp-foot .btn-book-detail{color:var(--accent);border-color:var(--accent);background:rgba(var(--accent-rgb),.08)}
+.sp-foot .btn-ktv-note{color:var(--accent);border-color:var(--accent);background:rgba(var(--accent-rgb),.08)}
+.sp-foot .btn-ktv-note.has-note{color:var(--ktv-note);border-color:var(--ktv-note-line);background:var(--ktv-note-bg)}
 
 /* Floating Action Button */
 .fab{position:absolute;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;background:var(--fab);color:#fff;border:none;box-shadow:0 4px 16px rgba(0,0,0,.35);font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:6;padding:0}
@@ -276,6 +279,7 @@ body.month-lock .wrap.split-v{flex-direction:column}
 .card b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tag{display:inline-block;font-size:.8rem;padding:1px 7px;border-radius:5px;margin-top:3px;font-weight:600}
 .card .sub{color:var(--muted);font-size:.84rem;margin-top:2px;overflow-wrap:anywhere}
+.card-ktv{margin-top:4px;padding:3px 7px;border-radius:6px;background:var(--ktv-note-bg);border:1px solid var(--ktv-note-line);color:var(--ktv-note);font-size:.8rem;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
 .dayhead{display:flex;justify-content:space-between;align-items:center;font-weight:700;padding:6px 2px;cursor:pointer}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .daycol{background:var(--daycol);border-radius:10px;padding:4px 6px 6px;min-height:200px;min-width:0}
@@ -319,16 +323,27 @@ body.modal-open{overflow:hidden}
 .pt-empty{color:var(--muted);font-weight:400}
 .pt-sec{padding-top:10px}
 .pt-note{font-size:.9rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.pt-ktv-note{margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--ktv-note-bg);border:1px solid var(--ktv-note-line);border-left:4px solid var(--ktv-note)}
+.pt-ktv-k{font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ktv-note);font-weight:800;margin-bottom:2px}
+.pt-ktv-v{font-size:.92rem;font-weight:600;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text)}
+.ktv-case-bar{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ktv-case-bar b{font-size:.95rem}
+.ktv-case-date{font-size:.8rem;color:var(--muted);margin-left:auto;white-space:nowrap}
+.ktv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ktv-chip{padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--text)}
+.ktv-chip:hover{background:var(--ktv-note-bg);border-color:var(--ktv-note-line);color:var(--ktv-note)}
 .pt-ecg{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:.88rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .pt-ecg .pt-k{margin:0;margin-right:2px}
 .pt-ecg a{color:var(--accent);font-weight:600;text-decoration:none}
 .pt-ecg a:hover{text-decoration:underline}
 .detail-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .detail-actions button{min-height:42px;padding:10px 12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
-.detail-actions .btn-close-detail{flex:.9}
-.detail-actions .btn-book-detail{flex:1.3;color:var(--accent);border-color:var(--accent);background:rgba(var(--accent-rgb),.07)}
-.detail-actions .btn-book-detail:hover{background:rgba(var(--accent-rgb),.14)}
-.detail-actions .btn-edit-detail{flex:1.3}
+.detail-actions .btn-close-detail{flex:.85}
+.detail-actions .btn-ktv-note{flex:1.45;color:var(--accent);border-color:var(--accent);background:rgba(var(--accent-rgb),.07)}
+.detail-actions .btn-ktv-note:hover{background:rgba(var(--accent-rgb),.14)}
+.detail-actions .btn-ktv-note.has-note{color:var(--ktv-note);border-color:var(--ktv-note-line);background:var(--ktv-note-bg)}
+.detail-actions .btn-ktv-note.has-note:hover{filter:brightness(.97)}
+.detail-actions .btn-edit-detail{flex:1.25}
 label{display:block;font-weight:600;font-size:.93rem;margin:10px 0 4px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
@@ -1017,16 +1032,18 @@ function renderFilterUI() {
 function pill(c) {
   const ps = procsOf(c), col = colorOf(ps[0]);
   const dots = ps.slice(1).map(p => `<span class="dot" style="background:${colorOf(p)}"></span>`).join('');
-  return `<div class="pill" style="background:${col};color:${textOn(col)}" title="${esc(c.name + ' – ' + ps.join(', '))}">${dots}<span class="pill-txt">${esc(c.name)}</span></div>`;
+  const tip = c.name + ' – ' + ps.join(', ') + (c.ktvNote ? ' · Note KTV: ' + c.ktvNote : '');
+  return `<div class="pill" style="background:${col};color:${textOn(col)}" title="${esc(tip)}">${dots}<span class="pill-txt">${esc(c.name)}</span></div>`;
 }
 
 function card(c, k, full) {
   const ps = procsOf(c), col = colorOf(ps[0]);
   const tags = (ps.length ? ps : ['—']).map(p => `<span class="tag" style="background:${colorOf(p)};color:${textOn(colorOf(p))}">${esc(p)}</span>`).join(' ');
   const sub = [c.doctor, full ? c.phone : '', c.ecg.length ? `${c.ecg.length} ECG` : ''].filter(Boolean).map(esc).join(' · ');
+  const ktvHtml = c.ktvNote ? `<div class="card-ktv">📌 KTV: ${esc(c.ktvNote)}</div>` : '';
   return `<div class="card" data-k="${k}" data-id="${esc(c.id)}" style="border-left-color:${col}">
     <b>${esc(c.name)}</b>${tags}
-    ${sub ? `<div class="sub">${sub}</div>` : ''}${full && c.note ? `<div class="sub">${esc(c.note)}</div>` : ''}</div>`;
+    ${sub ? `<div class="sub">${sub}</div>` : ''}${full && c.note ? `<div class="sub">${esc(c.note)}</div>` : ''}${ktvHtml}</div>`;
 }
 
 function pillCapKey(weeks) {
@@ -1140,17 +1157,18 @@ function renderSidePanel() {
   const detailCase = S.sideDetailId ? allList.find(x => x.id === S.sideDetailId) : null;
 
   if (detailCase) {
+    const hasKtvNote = !!(detailCase.ktvNote && String(detailCase.ktvNote).trim());
     sp.innerHTML = `<div class="sp-head">
         <button type="button" class="mback" id="sp_back">‹ Cả ngày (${list.length})</button>
         <span class="mdate">${fmtVN(dayK)}</span>
       </div>
       <div class="sp-scroll">${buildDetailCardHtml(dayK, detailCase)}</div>
       <div class="sp-foot">
-        <button type="button" class="btn-book-detail" id="sp_book" title="Copy tin nhắn hẹn lịch vào nhóm trung tâm">Hẹn lịch</button>
+        <button type="button" class="btn-ktv-note ${hasKtvNote ? 'has-note' : ''}" id="sp_ktv_note" title="Ghi chú gửi sang trang KTV 3D (VD: Chuẩn bị HDgrid)">${hasKtvNote ? '📌 Note cho KTV' : 'Note cho KTV'}</button>
         <button type="button" class="primary" id="sp_edit">Chỉnh sửa</button>
       </div>`;
     $('sp_back').onclick = () => { S.sideDetailId = ''; renderSidePanel(); };
-    $('sp_book').onclick = () => copyBookingFor(detailCase, dayK);
+    $('sp_ktv_note').onclick = () => openKtvNoteModal(dayK, detailCase, true);
     $('sp_edit').onclick = () => { openForm(dayK, detailCase, false, true); showModal(); };
     return;
   }
@@ -1218,38 +1236,85 @@ function openDay(k, selected, openNew) {
   if (openNew) openForm(k, null, false);
 }
 
-function buildBookingText(c, k) {
-  const dayK = (c && c.date) || k;
-  const name = String((c && c.name) || '').trim() || '[XIN ĐIỀN TÊN BN]';
-  const phone = String((c && c.phone) || '').trim() || '[XIN ĐIỀN SĐT]';
-  const doctor = String((c && c.doctor) || '').trim() || '[XIN ĐIỀN BS ĐIỀU TRỊ]';
-  const dateStr = dayK ? fmtVN(dayK) : '[XIN ĐIỀN NGÀY CAN THIỆP]';
-  return `Xin hẹn bệnh nhân ${name}, chẩn đoán [XIN ĐIỀN CHẨN ĐOÁN], số điện thoại ${phone}, vào viện ngày [XIN ĐIỀN NGÀY VÀO VIỆN], làm thủ thuật [XIN ĐIỀN THỦ THUẬT] ngày ${dateStr}. Bác sỹ điều trị: ${doctor}.`;
+const KTV_NOTE_SUGGESTIONS = ['Chuẩn bị HDgrid', 'Chuẩn bị Octaray', 'Chuẩn bị Pentaray', 'Kim chọc vách', 'Redo'];
+
+function openKtvNoteModal(dayK, c, fromSide) {
+  if (!c) return;
+  const k = c.date || dayK;
+  const ps = procsOf(c);
+  const tagsHtml = ps.map(p => {
+    const bg = colorOf(p);
+    return `<span class="pt-tag" style="background:${bg};color:${textOn(bg)};font-size:.76rem;padding:2px 8px">${esc(p)}</span>`;
+  }).join('');
+  const chipsHtml = KTV_NOTE_SUGGESTIONS.map(s => `<button type="button" class="ktv-chip" data-s="${esc(s)}">+ ${esc(s)}</button>`).join('');
+  const hasNote = !!(c.ktvNote && String(c.ktvNote).trim());
+  $('modal').classList.remove('modal-wide');
+  $('modal').innerHTML = `<div class="mhead">
+      <div class="mhead-left">
+        ${fromSide ? '' : `<button type="button" class="mback" id="b_ktv_back">‹ Xem gọn</button>`}
+        <h2>📌 Note cho KTV</h2>
+      </div>
+      <button type="button" class="mclose" id="m_x" title="Đóng" aria-label="Đóng">✕</button>
+    </div>
+    <div class="ktv-case-bar">
+      <b>${esc(c.name)}</b>${tagsHtml}
+      <span class="ktv-case-date">${fmtVN(k)}</span>
+    </div>
+    <label for="f_ktv_quick">Nội dung gửi sang trang KTV 3D</label>
+    <textarea id="f_ktv_quick" rows="3" placeholder="VD: Chuẩn bị HDgrid, kim chọc vách, Octaray...">${esc(c.ktvNote || '')}</textarea>
+    <div class="ktv-chips">${chipsHtml}</div>
+    <div class="hint">Nội dung này hiện trực tiếp sang trang KTV 3D — không nên ghi tên/SĐT bệnh nhân.</div>
+    <div class="actions">
+      ${hasNote ? '<button type="button" class="danger" id="b_ktv_clear">Xóa note</button>' : ''}
+      <button type="button" id="b_ktv_cancel">Đóng</button>
+      <button type="button" class="primary" id="b_ktv_save">Lưu note</button>
+    </div>`;
+  $('m_x').onclick = closeModal;
+  $('b_ktv_cancel').onclick = closeModal;
+  if ($('b_ktv_back')) $('b_ktv_back').onclick = () => openDetail(k, c);
+  $('modal').querySelectorAll('.ktv-chip').forEach(btn => btn.onclick = () => {
+    const ta = $('f_ktv_quick');
+    const txt = btn.dataset.s;
+    const cur = ta.value.trim();
+    if (!cur) ta.value = txt;
+    else if (!cur.toLowerCase().includes(txt.toLowerCase())) ta.value = cur + ', ' + txt;
+    ta.focus();
+  });
+  if ($('b_ktv_clear')) $('b_ktv_clear').onclick = () => {
+    if (!confirm('Xóa Note cho KTV của ca này?')) return;
+    saveKtvNoteValue(k, c, '', fromSide);
+  };
+  $('b_ktv_save').onclick = () => saveKtvNoteValue(k, c, $('f_ktv_quick').value.trim(), fromSide);
+  showModal();
+  setTimeout(() => { try { $('f_ktv_quick').focus(); } catch (e) {} }, 60);
 }
 
-async function copyText(text) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+async function saveKtvNoteValue(dayK, c, text, fromSide) {
+  const val = String(text || '').trim();
+  loading(true);
+  try {
+    const r = await call('saveKtvNote', c.id, val);
+    S.stats.cache = {};
+    const updated = (r && r.item) ? r.item : { ...c, ktvNote: val };
+    if (r && r.item) upsertLocal(r.item);
+    else await load(true, false);
+    render();
+    if (fromSide) {
+      S.sideDetailId = updated.id;
+      renderSidePanel();
+      closeModal();
+    } else {
+      openDetail(updated.date || dayK, updated);
+    }
+    toast(val ? 'Đã lưu Note cho KTV ✓' : 'Đã xóa Note cho KTV', 2400);
+    if (r && r.id) {
+      call('syncCalendar', r.id).catch(() => {});
+    }
+  } catch (e) {
+    toast('Lỗi lưu note: ' + (e && e.message ? e.message : e), 7000);
+  } finally {
+    loading(false);
   }
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.setAttribute('readonly', '');
-  ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
-  document.body.appendChild(ta);
-  ta.focus();
-  ta.select();
-  ta.setSelectionRange(0, text.length);
-  let ok = false;
-  try { ok = document.execCommand('copy'); } catch (e) {}
-  document.body.removeChild(ta);
-  return ok;
-}
-
-async function copyBookingFor(c, dayK) {
-  const txt = buildBookingText(c, dayK);
-  const ok = await copyText(txt);
-  if (ok) toast('Đã copy tin nhắn hẹn lịch ✓', 2400);
-  else showError('Không thể tự động copy. Vui lòng copy thủ công: ' + txt);
 }
 
 function buildDetailCardHtml(dayK, c) {
@@ -1265,6 +1330,10 @@ function buildDetailCardHtml(dayK, c) {
   const docHtml = c.doctor ? esc(c.doctor) : '<span class="pt-empty">Chưa rõ</span>';
   const rawNote = String(c.note || '').trim();
   const noteHtml = rawNote ? esc(rawNote) : '<span class="pt-empty">Không có</span>';
+  const rawKtvNote = String(c.ktvNote || '').trim();
+  const ktvNoteHtml = rawKtvNote
+    ? `<div class="pt-ktv-note"><div class="pt-ktv-k">📌 Note cho KTV</div><div class="pt-ktv-v">${esc(rawKtvNote)}</div></div>`
+    : '';
   const ecgList = Array.isArray(c.ecg) ? c.ecg : [];
   const ecgHtml = ecgList.length
     ? `<div class="pt-sec pt-ecg"><span class="pt-k">Ảnh ECG:</span>${ecgList.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">Ảnh ${i + 1}</a>`).join('<span>·</span>')}</div>`
@@ -1291,6 +1360,7 @@ function buildDetailCardHtml(dayK, c) {
         <div class="pt-k">Ghi chú</div>
         <div class="pt-note">${noteHtml}</div>
       </div>
+      ${ktvNoteHtml}
       ${ecgHtml}
     </div>`;
 }
@@ -1299,6 +1369,7 @@ function openDetail(k, c) {
   if (!c) return openDay(k);
   const dayK = c.date || k;
   const dayList = S.data[dayK] || [];
+  const hasKtvNote = !!(c.ktvNote && String(c.ktvNote).trim());
   $('modal').innerHTML = `<div class="mhead">
       <div class="mhead-left">
         <button type="button" class="mback" id="b_back_day">‹ Cả ngày (${dayList.length})</button>
@@ -1309,9 +1380,9 @@ function openDetail(k, c) {
     ${buildDetailCardHtml(dayK, c)}
     <div class="detail-actions">
       <button type="button" class="btn-close-detail" id="b_close_detail">Đóng</button>
-      <button type="button" class="btn-book-detail" id="b_book_detail" title="Copy tin nhắn hẹn lịch vào nhóm trung tâm">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        Hẹn lịch
+      <button type="button" class="btn-ktv-note ${hasKtvNote ? 'has-note' : ''}" id="b_ktv_note" title="Ghi chú gửi sang trang KTV 3D (VD: Chuẩn bị HDgrid)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+        ${hasKtvNote ? 'Note cho KTV ●' : 'Note cho KTV'}
       </button>
       <button type="button" class="primary btn-edit-detail" id="b_edit_detail">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -1321,7 +1392,7 @@ function openDetail(k, c) {
   $('m_x').onclick = closeModal;
   $('b_close_detail').onclick = closeModal;
   $('b_back_day').onclick = () => openDay(dayK);
-  $('b_book_detail').onclick = () => copyBookingFor(c, dayK);
+  $('b_ktv_note').onclick = () => openKtvNoteModal(dayK, c, false);
   $('b_edit_detail').onclick = () => openForm(dayK, c, false, true);
   showModal();
 }
@@ -1368,6 +1439,7 @@ function openForm(k, c, shouldScroll, fromDetail) {
         <div class="hint">${c ? 'Người tạo ca, không đổi được' : 'Tự ghi theo tài khoản đang đăng nhập'}</div></div>
     </div>
     <label>Ghi chú / chẩn đoán cụ thể</label><textarea id="f_note" rows="2">${esc(c ? c.note : '')}</textarea>
+    <label>Note cho KTV <span class="hint">(hiện sang trang KTV 3D)</span></label><textarea id="f_ktv_note" rows="2" placeholder="VD: Chuẩn bị HDgrid, kim chọc vách...">${esc(c && c.ktvNote ? c.ktvNote : '')}</textarea>
     ${c && c.ecg.length ? `<label>Ảnh ECG đã lưu (bỏ tích để gỡ khỏi ca)</label><div class="ecg-old">${c.ecg.map((u, i) =>
       `<label><input type="checkbox" class="keep" value="${esc(u)}" checked> <a href="${esc(u)}" target="_blank">Ảnh ${i + 1}</a></label>`).join('')}</div>` : ''}
     <label>${c ? 'Thêm ảnh ECG' : 'Ảnh ECG'}</label>
@@ -1545,6 +1617,7 @@ async function save(c) {
   const data = {
     id: c ? c.id : '', date: $('f_date').value, name: $('f_name').value.trim(), dx: Array.from(document.querySelectorAll('.procbox:checked')).map(x => x.value),
     phone: $('f_phone').value.trim(), note: $('f_note').value.trim(),
+    ktvNote: $('f_ktv_note') ? $('f_ktv_note').value.trim() : (c && c.ktvNote ? c.ktvNote : ''),
     files: pending.map(p => ({ name: p.name, type: p.type, data: p.data }))
   };
   if (c) data.keepEcg = Array.from(document.querySelectorAll('.keep:checked')).map(x => x.value);

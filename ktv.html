@@ -31,6 +31,7 @@
   --accent-rgb:11,107,203;--accent:rgb(var(--accent-rgb));
   --eam:#6366f1;--eam-bg:rgba(99,102,241,.085);--eam-grad:linear-gradient(135deg,#7c3aed,#2563eb);
   --hard:#d97706;--hard-bg:rgba(217,119,6,.12);--hard-line:rgba(217,119,6,.38);
+  --note:#e11d48;--note-bg:rgba(225,29,72,.09);--note-card-bg:#fff1f4;--note-line:rgba(225,29,72,.45);
   --danger:#c62828;--danger-line:#f0c4c4;
   --hover:#eef1f5;--card-hover:#f3f7fc;--daycol:#eef1f5;--input-bg:#fff;--summary-bg:#f8fafc;
   --count-bg:#475569;--weekend:#b45309;--overlay-bg:rgba(0,0,0,.38);
@@ -44,6 +45,7 @@
   --accent-rgb:56,139,253;--accent:rgb(var(--accent-rgb));
   --eam:#818cf8;--eam-bg:rgba(99,102,241,.16);--eam-grad:linear-gradient(135deg,#7c3aed,#3b82f6);
   --hard:#f59e0b;--hard-bg:rgba(245,158,11,.16);--hard-line:rgba(245,158,11,.42);
+  --note:#fb7185;--note-bg:rgba(244,63,94,.16);--note-card-bg:rgba(225,29,72,.14);--note-line:rgba(251,113,133,.52);
   --danger:#f87171;--danger-line:#5c2828;
   --hover:#212934;--card-hover:#202935;--daycol:#161c23;--input-bg:#12171d;--summary-bg:#131920;
   --count-bg:#3b4656;--weekend:#f59e0b;--overlay-bg:rgba(0,0,0,.62);
@@ -123,6 +125,10 @@ input,textarea,select{font:inherit;border:1px solid var(--line);border-radius:8p
 .fgroup button:disabled{opacity:.35;cursor:default}
 .fgroup span{padding:0 8px;font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);border-right:1px solid var(--line);line-height:26px;min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
 .drawer-btn{width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:.9rem;font-weight:600;display:flex;align-items:center;gap:8px;background:var(--bg)}
+.note-filter-btn{justify-content:space-between;border-color:var(--note-line);color:var(--note)}
+.note-filter-btn b{font-size:.76rem;padding:1px 7px;border-radius:999px;background:var(--note-bg);color:var(--note);font-variant-numeric:tabular-nums}
+.note-filter-btn.active,.note-filter-btn.active:hover{background:var(--note);color:#fff;border-color:var(--note)}
+.note-filter-btn.active b{background:rgba(255,255,255,.24);color:#fff}
 .drawer-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px}
 .drawer-foot-info{min-width:0}
 .drawer-foot-info b{display:block;color:var(--text);font-size:.86rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -152,18 +158,23 @@ body.month-lock .wrap.split-v{flex-direction:column}
 .cell{background:transparent;border:none;border-bottom:1px solid var(--line-soft);border-right:1px solid var(--line-soft);border-radius:0;min-height:0;padding:4px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0;overflow:hidden;text-align:left}
 .cell:nth-child(7n){border-right:none}
 .cell.has-3d{background:var(--eam-bg)}
+.cell.has-note{box-shadow:inset 0 3px 0 var(--note)}
 .cell:hover{background:rgba(var(--accent-rgb),.07)}
 .cell.selected{box-shadow:inset 0 0 0 1.8px var(--eam);background:rgba(99,102,241,.14)!important}
+.cell.has-note.selected{box-shadow:inset 0 3px 0 var(--note),inset 0 0 0 1.8px var(--eam)}
 .cell.other{opacity:.38}
 .top{display:flex;justify-content:space-between;align-items:center;gap:2px;padding:0 2px;height:1.45em;flex-shrink:0}
 .top-r{display:inline-flex;align-items:center;gap:2px;flex-shrink:0}
 .dnum{font-weight:600;font-size:.82rem;width:1.6em;height:1.6em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;line-height:1;font-variant-numeric:tabular-nums}
 .weekend .dnum{color:var(--weekend)}
 .today .dnum{background:var(--accent);color:#fff;font-weight:700}
+.cnt-note{font-weight:800;font-size:.64rem;line-height:1.15;padding:1px 4.5px;border-radius:999px;background:var(--note);color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
 .cnt-3d{font-weight:800;font-size:.64rem;line-height:1.15;padding:1px 5px;border-radius:999px;background:var(--eam-grad);color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
 .count{font-weight:700;font-size:.64rem;line-height:1.15;padding:1px 4.5px;border-radius:999px;background:var(--count-bg);color:#fff;white-space:nowrap;opacity:.88;font-variant-numeric:tabular-nums}
 .pills{flex:1;min-height:0;display:flex;flex-direction:column;gap:2px;overflow:hidden}
 .pill{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:.76rem;line-height:1.24;padding:1.5px 6px;border-radius:999px;white-space:nowrap;overflow:hidden;flex-shrink:0;font-weight:600;letter-spacing:-.01em}
+.pill.has-note{box-shadow:inset 0 0 0 1.5px #fff,0 0 0 1.5px var(--note);font-weight:800}
+.note-ico{font-size:.7em;line-height:1;flex-shrink:0}
 .pill-l{display:inline-flex;align-items:center;gap:2.5px;min-width:0;overflow:hidden}
 .pill-txt{overflow:hidden;text-overflow:ellipsis}
 .pill-cnt{font-size:.7rem;opacity:.92;flex-shrink:0;font-variant-numeric:tabular-nums}
@@ -186,12 +197,17 @@ body.month-lock .wrap.split-v{flex-direction:column}
 
 /* Anonymized Case Cards */
 .card{background:var(--surface-card);border:1px solid var(--line);border-left:5px solid #999;border-radius:10px;padding:8px 10px;margin-bottom:7px;min-width:0}
+.card.has-note{background:var(--note-card-bg);border:1.5px solid var(--note);border-left-width:5px;box-shadow:0 2px 10px rgba(225,29,72,.12)}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
 .card-title{font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums}
-.card-badges{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+.card-badges{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.b-note{font-size:.68rem;font-weight:800;padding:1.5px 6px;border-radius:999px;background:var(--note);color:#fff;letter-spacing:.01em}
 .b-3d{font-size:.68rem;font-weight:800;padding:1.5px 6px;border-radius:999px;background:var(--eam-grad);color:#fff;letter-spacing:.02em}
 .b-2d{font-size:.68rem;font-weight:600;padding:1.5px 6px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
 .b-hard{font-size:.68rem;font-weight:800;padding:1.5px 6px;border-radius:999px;background:var(--hard-bg);border:1px solid var(--hard-line);color:var(--hard)}
+.ktv-note-box{margin-top:7px;padding:7px 9px;border-radius:8px;background:var(--surface-card);border:1px solid var(--note-line);border-left:3.5px solid var(--note)}
+.ktv-note-lbl{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--note);margin-bottom:2px}
+.ktv-note-txt{font-size:.88rem;font-weight:700;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text)}
 .card-tags{display:flex;flex-wrap:wrap;gap:4px}
 .tag{display:inline-flex;align-items:center;font-size:.76rem;padding:2px 8px;border-radius:999px;font-weight:700;line-height:1.25}
 .tag.inf{border:1px dashed rgba(0,0,0,.35)}
@@ -243,6 +259,7 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
   .cell{border-right:none;padding:2px 1.5px;gap:1.5px}
   .top{padding:0 2px;height:1.3em}
   .dnum{font-size:.78rem;width:1.5em;height:1.5em}
+  .cnt-note{font-size:.58rem;padding:0 3.5px}
   .cnt-3d,.count{font-size:.6rem;padding:0 4px}
   .pills{gap:1.5px}
   .pill{font-size:.66rem;line-height:1.22;padding:1px 4px;letter-spacing:-.015em}
@@ -314,6 +331,7 @@ hr{border:none;border-top:1px solid var(--line);margin:12px 0}
         <span class="drawer-lbl">Lọc thủ thuật</span>
         <button id="drawerClearProc" class="drawer-link" type="button">Bỏ lọc</button>
       </div>
+      <button id="onlyNotedBtn" class="drawer-btn note-filter-btn" type="button" title="Chỉ hiện các ca có Note từ bác sĩ"><span>📌 Chỉ ca có Note BS</span><b id="cntNote">0</b></button>
       <div class="drawer-procs" id="drawerProcs"></div>
     </div>
     <div class="drawer-sec">
@@ -369,7 +387,7 @@ const S = {
   view: 'month', cur: new Date(), data: {},
   init: { procedures: [], myName: '', email: '', role: '' },
   procMap: {}, procRank: {},
-  only3D: false, selected: new Set(),
+  only3D: false, onlyNoted: false, selected: new Set(),
   loadedFrom: '', loadedTo: '', lastSync: 0,
   theme: 'light', font: 14,
   selectedDay: '',
@@ -504,6 +522,7 @@ function visible(list) {
   const arr = list || [];
   return arr.filter(c => {
     if (S.only3D && !c.is3D) return false;
+    if (S.onlyNoted && !(c.ktvNote && String(c.ktvNote).trim())) return false;
     if (S.selected.size && !allTagsOf(c).some(t => S.selected.has(t))) return false;
     return true;
   });
@@ -513,14 +532,20 @@ function summarizeProcs(list) {
   (list || []).forEach(c => {
     const pt = primaryTagOf(c);
     const k = pt.name;
-    if (!map[k]) map[k] = { name: k, count: 0, is3D: false, inferred: false, hasHard: false };
+    if (!map[k]) map[k] = { name: k, count: 0, is3D: false, inferred: false, hasHard: false, hasNote: false, notes: [] };
     map[k].count++;
     if (c.is3D) map[k].is3D = true;
     if (pt.inferred || (c.inferred && c.inferred.length)) map[k].inferred = true;
     if (c.difficulty === 'high') map[k].hasHard = true;
+    const nt = String(c.ktvNote || '').trim();
+    if (nt) {
+      map[k].hasNote = true;
+      if (map[k].notes.indexOf(nt) < 0) map[k].notes.push(nt);
+    }
   });
   return Object.values(map).sort((a, b) => {
     if (a.is3D !== b.is3D) return a.is3D ? -1 : 1;
+    if (a.hasNote !== b.hasNote) return a.hasNote ? -1 : 1;
     if (a.hasHard !== b.hasHard) return a.hasHard ? -1 : 1;
     const ia = PROC_ORDER.indexOf(a.name), ib = PROC_ORDER.indexOf(b.name);
     return (ia >= 0 ? ia : 99) - (ib >= 0 ? ib : 99);
@@ -626,6 +651,7 @@ async function start() {
   applyTheme(getStore('lhct_ktv_theme') || 'light');
   applyFont(Number(getStore('lhct_ktv_font')) || 14, false);
   S.only3D = getStore('lhct_ktv_only3d') === '1';
+  S.onlyNoted = getStore('lhct_ktv_only_noted') === '1';
   S.duoSplit = getStore('lhct_ktv_duo_split') !== '0';
   S.deskSplit = getStore('lhct_ktv_desk_split') !== '0';
   S.duoVSplit = getStore('lhct_ktv_duo_vsplit') === '1';
@@ -648,7 +674,15 @@ async function start() {
     render();
     toast(S.only3D ? 'Đang lọc: Chỉ ca Mapping 3D' : 'Hiện tất cả các ca', 1500);
   };
-  $('drawerClearProc').onclick = () => { S.selected.clear(); setStore('lhct_ktv_selected', '[]'); S.pillCap = null; render(); };
+  $('onlyNotedBtn').onclick = () => {
+    S.onlyNoted = !S.onlyNoted;
+    setStore('lhct_ktv_only_noted', S.onlyNoted ? '1' : '0');
+    S.pillCap = null;
+    closeDrawer();
+    render();
+    toast(S.onlyNoted ? 'Đang lọc: Chỉ ca có Note BS' : 'Hiện tất cả các ca', 1500);
+  };
+  $('drawerClearProc').onclick = () => { S.selected.clear(); S.onlyNoted = false; setStore('lhct_ktv_selected', '[]'); setStore('lhct_ktv_only_noted', '0'); S.pillCap = null; render(); };
   $('copyMonthBtn').onclick = () => { closeDrawer(); openCopyPreview(buildPeriodText(), S.view === 'month' ? `Lịch KTV 3D · Tháng ${S.cur.getMonth() + 1}/${S.cur.getFullYear()}` : 'Lịch KTV 3D'); };
   $('refreshBtn').onclick = () => { closeDrawer(); load(true, true); };
   document.querySelectorAll('#views button, #drawerViews button').forEach(b => b.onclick = () => { closeDrawer(); setView(b.dataset.v); });
@@ -770,11 +804,14 @@ function renderStatsAndDrawer() {
   const cases = periodCases();
   const cnt3D = cases.filter(c => c.is3D).length;
   const cntHard = cases.filter(c => c.difficulty === 'high').length;
+  const cntNote = cases.filter(c => c.ktvNote && String(c.ktvNote).trim()).length;
   if ($('hSub')) {
-    $('hSub').textContent = `KTV 3D · ${cnt3D} ca 3D / ${cases.length} ca` + (cntHard ? ` · ${cntHard} khó` : '');
+    $('hSub').textContent = `KTV 3D · ${cnt3D} ca 3D / ${cases.length} ca` + (cntHard ? ` · ${cntHard} khó` : '') + (cntNote ? ` · 📌 ${cntNote} note` : '');
   }
   if ($('cnt3d')) $('cnt3d').textContent = String(cnt3D);
   if ($('only3dBtn')) $('only3dBtn').classList.toggle('active', S.only3D);
+  if ($('cntNote')) $('cntNote').textContent = String(cntNote);
+  if ($('onlyNotedBtn')) $('onlyNotedBtn').classList.toggle('active', S.onlyNoted);
 
   const counts = {};
   cases.forEach(c => {
@@ -808,17 +845,18 @@ function renderStatsAndDrawer() {
 
   const fb = $('filterBanner');
   if (fb) {
-    const hasSel = S.selected.size > 0;
+    const hasSel = S.selected.size > 0 || S.onlyNoted;
     fb.hidden = !hasSel;
     if (!hasSel) fb.innerHTML = '';
     else {
-      const pills = [...S.selected].map(p => {
+      const notePill = S.onlyNoted ? '<span class="fb-pill" style="background:var(--note);color:#fff">📌 Có Note BS</span>' : '';
+      const pills = notePill + [...S.selected].map(p => {
         const bg = colorOf(p);
         return `<span class="fb-pill" style="background:${bg};color:${textOn(bg)}">${esc(p)}</span>`;
       }).join('');
       fb.innerHTML = `<div class="fb-pills"><span class="fb-lbl">Đang lọc:</span>${pills}</div>
         <div class="fb-acts"><button type="button" class="fb-clear" id="fb_clear">✕ Bỏ lọc</button></div>`;
-      $('fb_clear').onclick = () => { S.selected.clear(); setStore('lhct_ktv_selected', '[]'); S.pillCap = null; render(); };
+      $('fb_clear').onclick = () => { S.selected.clear(); S.onlyNoted = false; setStore('lhct_ktv_selected', '[]'); setStore('lhct_ktv_only_noted', '0'); S.pillCap = null; render(); };
     }
   }
 }
@@ -835,8 +873,9 @@ function render() {
 function groupPillHtml(it) {
   const col = colorOf(it.name);
   const label = (it.is3D ? '★ ' : '') + it.name + (it.inferred ? '*' : '');
-  return `<div class="pill" style="background:${col};color:${textOn(col)}" title="${esc(label + ' ×' + it.count)}">
-    <span class="pill-l">${it.hasHard ? '<span class="hard-dot"></span>' : ''}<span class="pill-txt">${esc(label)}</span></span>
+  const tip = label + ' ×' + it.count + (it.notes && it.notes.length ? ' · Note BS: ' + it.notes.join(' | ') : '');
+  return `<div class="pill ${it.hasNote ? 'has-note' : ''}" style="background:${col};color:${textOn(col)}" title="${esc(tip)}">
+    <span class="pill-l">${it.hasNote ? '<span class="note-ico" aria-hidden="true">📌</span>' : ''}${it.hasHard ? '<span class="hard-dot"></span>' : ''}<span class="pill-txt">${esc(label)}</span></span>
     <span class="pill-cnt">×${it.count}</span>
   </div>`;
 }
@@ -844,6 +883,8 @@ function groupPillHtml(it) {
 function caseCardHtml(c, idx) {
   const pt = primaryTagOf(c);
   const col = colorOf(pt.name);
+  const rawNote = String(c.ktvNote || '').trim();
+  const hasNote = !!rawNote;
   const tags = (c.procs || []).map(p => {
     const bg = colorOf(p);
     return `<span class="tag" style="background:${bg};color:${textOn(bg)}">${esc(p)}</span>`;
@@ -854,13 +895,18 @@ function caseCardHtml(c, idx) {
   const dets = (c.details || []).map(d =>
     `<span class="dtag ${HARD_DETAILS.has(d) ? 'hard' : ''}">${esc(d)}</span>`
   ).join('');
-  const badges = (c.is3D ? '<span class="b-3d">3D</span>' : '<span class="b-2d">2D / Thiết bị</span>') +
+  const badges = (hasNote ? '<span class="b-note">📌 Note BS</span>' : '') +
+    (c.is3D ? '<span class="b-3d">3D</span>' : '<span class="b-2d">2D / Thiết bị</span>') +
     (c.difficulty === 'high' ? '<span class="b-hard">Khó</span>' : '');
+  const noteBox = hasNote
+    ? `<div class="ktv-note-box"><div class="ktv-note-lbl">📌 Note từ BS</div><div class="ktv-note-txt">${esc(rawNote)}</div></div>`
+    : '';
   const hasAuto = (c.inferred && c.inferred.length > 0) || (c.details && c.details.length > 0);
-  return `<div class="card" style="border-left-color:${col}">
+  return `<div class="card ${hasNote ? 'has-note' : ''}" style="border-left-color:${hasNote ? 'var(--note)' : col}">
     <div class="card-top"><span class="card-title">Ca #${idx}</span><span class="card-badges">${badges}</span></div>
     <div class="card-tags">${tags || '<span class="tag">—</span>'}</div>
     ${dets ? `<div class="card-details">${dets}</div>` : ''}
+    ${noteBox}
     ${hasAuto ? '<div class="card-src">* Tự lọc từ ghi chú/tên ca (đã ẩn nội dung gốc)</div>' : ''}
   </div>`;
 }
@@ -868,7 +914,7 @@ function caseCardHtml(c, idx) {
 function pillCapKey(weeks) {
   const w = typeof window !== 'undefined' ? window.innerWidth : 1200;
   const h = typeof window !== 'undefined' ? window.innerHeight : 800;
-  return `${weeks}|${S.font}|${layoutMode()}|${S.only3D ? 1 : 0}|${S.selected.size > 0 ? 1 : 0}|${w}x${h}`;
+  return `${weeks}|${S.font}|${layoutMode()}|${S.only3D ? 1 : 0}|${S.onlyNoted ? 1 : 0}|${S.selected.size > 0 ? 1 : 0}|${w}x${h}`;
 }
 function fitMonthPills(capKey) {
   if (S.view !== 'month') return;
@@ -917,9 +963,9 @@ function renderMonth() {
   let h = '<div class="cal-pane"><div class="weekdays">' + ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((x, idx) => `<div class="${idx >= 5 ? 'wk' : ''}">${x}</div>`).join('') + `</div><div class="grid" style="--weeks:${weeks}">`;
   days.forEach((d, i) => {
     const k = kOf(d), list = visible(S.data[k]), sum = summarizeProcs(list);
-    const n3d = list.filter(c => c.is3D).length, n = list.length, inM = d.getMonth() === curM;
-    const cls = ['cell', inM ? '' : 'other', n3d ? 'has-3d' : '', k === todayK ? 'today' : '', i % 7 >= 5 ? 'weekend' : '', isSplit && k === S.selectedDay ? 'selected' : ''].filter(Boolean).join(' ');
-    const badges = (n3d ? `<span class="cnt-3d">3D:${n3d}</span>` : '') + (n ? `<span class="count">${n}</span>` : '');
+    const n3d = list.filter(c => c.is3D).length, n = list.length, nNote = list.filter(c => c.ktvNote && String(c.ktvNote).trim()).length, inM = d.getMonth() === curM;
+    const cls = ['cell', inM ? '' : 'other', n3d ? 'has-3d' : '', nNote ? 'has-note' : '', k === todayK ? 'today' : '', i % 7 >= 5 ? 'weekend' : '', isSplit && k === S.selectedDay ? 'selected' : ''].filter(Boolean).join(' ');
+    const badges = (nNote ? `<span class="cnt-note" title="${nNote} ca có Note từ BS">📌${nNote > 1 ? nNote : ''}</span>` : '') + (n3d ? `<span class="cnt-3d">3D:${n3d}</span>` : '') + (n ? `<span class="count">${n}</span>` : '');
     if (cap) {
       const show = sum.length <= cap.noMore ? sum.length : Math.min(sum.length, cap.withMore);
       h += `<div class="${cls}" data-k="${k}" data-total="${sum.length}"><div class="top"><span class="dnum">${d.getDate()}</span><span class="top-r">${badges}</span></div>
@@ -961,17 +1007,18 @@ function renderSidePanel() {
   const list = visible(S.data[k]);
   const n3d = list.filter(c => c.is3D).length;
   const nhard = list.filter(c => c.difficulty === 'high').length;
+  const nNote = list.filter(c => c.ktvNote && String(c.ktvNote).trim()).length;
   const sum = summarizeProcs(list);
   const chips = sum.map(it => {
     const col = colorOf(it.name);
-    return `<span class="sp-chip" style="background:${col};color:${textOn(col)}">${it.is3D ? '★ ' : ''}${esc(it.name)}${it.inferred ? '*' : ''} ×${it.count}</span>`;
+    return `<span class="sp-chip" style="background:${col};color:${textOn(col)}">${it.hasNote ? '📌 ' : ''}${it.is3D ? '★ ' : ''}${esc(it.name)}${it.inferred ? '*' : ''} ×${it.count}</span>`;
   }).join('');
 
   sp.innerHTML = `<div class="sp-head">
       <div class="sp-head-top">
         <div class="sp-head-title">
           <b>${fmtVN(k)}</b>
-          <span>${list.length} ca · ${n3d} ca 3D${nhard ? ` · ${nhard} ca khó` : ''}</span>
+          <span>${list.length} ca · ${n3d} ca 3D${nhard ? ` · ${nhard} ca khó` : ''}${nNote ? ` · 📌 ${nNote} note BS` : ''}</span>
         </div>
       </div>
       ${chips ? `<div class="sp-chips">${chips}</div>` : ''}
@@ -985,16 +1032,17 @@ function openDayModal(k) {
   const list = visible(S.data[k]);
   const n3d = list.filter(c => c.is3D).length;
   const nhard = list.filter(c => c.difficulty === 'high').length;
+  const nNote = list.filter(c => c.ktvNote && String(c.ktvNote).trim()).length;
   const sum = summarizeProcs(list);
   const chips = sum.map(it => {
     const col = colorOf(it.name);
-    return `<span class="sp-chip" style="background:${col};color:${textOn(col)}">${it.is3D ? '★ ' : ''}${esc(it.name)}${it.inferred ? '*' : ''} ×${it.count}</span>`;
+    return `<span class="sp-chip" style="background:${col};color:${textOn(col)}">${it.hasNote ? '📌 ' : ''}${it.is3D ? '★ ' : ''}${esc(it.name)}${it.inferred ? '*' : ''} ×${it.count}</span>`;
   }).join('');
 
   $('modal').innerHTML = `<div class="mhead">
       <div>
         <h2>${fmtVN(k)}</h2>
-        <div class="mhead-sub">${list.length} ca · ${n3d} ca 3D${nhard ? ` · ${nhard} ca khó` : ''}</div>
+        <div class="mhead-sub">${list.length} ca · ${n3d} ca 3D${nhard ? ` · ${nhard} ca khó` : ''}${nNote ? ` · 📌 ${nNote} note BS` : ''}</div>
       </div>
       <button type="button" class="mclose" id="m_x" aria-label="Đóng">✕</button>
     </div>
@@ -1013,10 +1061,10 @@ function openDayModal(k) {
 function renderWeek() {
   const [s] = rangeOf(); const todayK = kOf(new Date()); let h = '<div class="week">';
   for (let i = 0; i < 7; i++) {
-    const d = addDays(s, i), k = kOf(d), list = visible(S.data[k]), n3d = list.filter(c => c.is3D).length;
+    const d = addDays(s, i), k = kOf(d), list = visible(S.data[k]), n3d = list.filter(c => c.is3D).length, nNote = list.filter(c => c.ktvNote && String(c.ktvNote).trim()).length;
     h += `<div class="daycol ${k === todayK ? 'today' : ''}">
       <div class="dayhead"><span>${WD[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}</span>
-      <span class="dayhead-r">${n3d ? `<span class="cnt-3d">3D:${n3d}</span>` : ''}${list.length ? `<span class="count">${list.length}</span>` : ''}</span></div>
+      <span class="dayhead-r">${nNote ? `<span class="cnt-note">📌${nNote}</span>` : ''}${n3d ? `<span class="cnt-3d">3D:${n3d}</span>` : ''}${list.length ? `<span class="count">${list.length}</span>` : ''}</span></div>
       ${list.length ? list.map((c, idx) => caseCardHtml(c, idx + 1)).join('') : '<div class="empty" style="font-size:.82rem">Trống</div>'}</div>`;
   }
   $('main').innerHTML = h + '</div>';
@@ -1026,9 +1074,9 @@ function renderList() {
   const [s, e] = rangeOf(); let h = '<div class="listview">', any = false;
   for (let d = new Date(s); d <= e; d = addDays(d, 1)) {
     const k = kOf(d), list = visible(S.data[k]); if (!list.length) continue; any = true;
-    const n3d = list.filter(c => c.is3D).length;
+    const n3d = list.filter(c => c.is3D).length, nNote = list.filter(c => c.ktvNote && String(c.ktvNote).trim()).length;
     h += `<div class="listday"><div class="dayhead"><span>${fmtVN(k)}</span>
-      <span class="dayhead-r">${n3d ? `<span class="cnt-3d">3D:${n3d}</span>` : ''}<span class="count">${list.length} ca</span></span></div>
+      <span class="dayhead-r">${nNote ? `<span class="cnt-note">📌${nNote}</span>` : ''}${n3d ? `<span class="cnt-3d">3D:${n3d}</span>` : ''}<span class="count">${list.length} ca</span></span></div>
       ${list.map((c, idx) => caseCardHtml(c, idx + 1)).join('')}</div>`;
   }
   $('main').innerHTML = h + (any ? '' : '<div class="empty">Không có ca phù hợp trong 30 ngày này.</div>') + '</div>';
@@ -1038,13 +1086,15 @@ function buildDayText(k) {
   const list = visible(S.data[k]);
   const n3d = list.filter(c => c.is3D).length;
   const nhard = list.filter(c => c.difficulty === 'high').length;
-  const lines = [`LỊCH EP KTV 3D · ${fmtVN(k).toUpperCase()}`, `Tổng: ${list.length} ca | 3D: ${n3d} ca${nhard ? ` | Khó: ${nhard} ca` : ''}`, ''];
+  const nNote = list.filter(c => c.ktvNote && String(c.ktvNote).trim()).length;
+  const lines = [`LỊCH EP KTV 3D · ${fmtVN(k).toUpperCase()}`, `Tổng: ${list.length} ca | 3D: ${n3d} ca${nhard ? ` | Khó: ${nhard} ca` : ''}${nNote ? ` | Note BS: ${nNote} ca` : ''}`, ''];
   if (!list.length) { lines.push('Không có ca phù hợp.'); return lines.join('\n'); }
   list.forEach((c, i) => {
     const tags = (c.procs || []).concat((c.inferred || []).map(p => p + '*')).join(' + ');
     const prefix = c.is3D ? (c.difficulty === 'high' ? '[3D · Khó] ' : '[3D] ') : '';
     const det = (c.details && c.details.length) ? ` (${c.details.join(', ')})` : '';
-    lines.push(`${i + 1}. ${prefix}${tags}${det}`);
+    const note = String(c.ktvNote || '').trim();
+    lines.push(`${i + 1}. ${prefix}${tags}${det}${note ? ` → Note BS: ${note}` : ''}`);
   });
   return lines.join('\n');
 }
@@ -1062,18 +1112,19 @@ function buildPeriodText() {
     title = `${pad(s.getDate())}/${pad(s.getMonth() + 1)} – ${pad(e.getDate())}/${pad(e.getMonth() + 1)}/${e.getFullYear()}`;
   }
   const lines = [`LỊCH EP KTV 3D · ${title}`, ''];
-  let total = 0, total3D = 0, totalHard = 0;
+  let total = 0, total3D = 0, totalHard = 0, totalNote = 0;
   keys.forEach(k => {
     const list = visible(S.data[k]);
     if (!list.length) return;
     const n3d = list.filter(c => c.is3D).length;
     const nh = list.filter(c => c.difficulty === 'high').length;
-    total += list.length; total3D += n3d; totalHard += nh;
+    const notes = list.map(c => String(c.ktvNote || '').trim()).filter(Boolean);
+    total += list.length; total3D += n3d; totalHard += nh; totalNote += notes.length;
     const sum = summarizeProcs(list).map(it => `${it.name}${it.inferred ? '*' : ''} ×${it.count}`).join(', ');
     const d = fromK(k);
-    lines.push(`• ${WD[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}: ${list.length} ca (3D: ${n3d}${nh ? `, khó: ${nh}` : ''}) → ${sum}`);
+    lines.push(`• ${WD[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}: ${list.length} ca (3D: ${n3d}${nh ? `, khó: ${nh}` : ''}) → ${sum}${notes.length ? ` | 📌 Note BS: ${notes.join(' ; ')}` : ''}`);
   });
-  lines.push('', `TỔNG: ${total} ca | 3D: ${total3D} ca${totalHard ? ` | Khó: ${totalHard} ca` : ''}`);
+  lines.push('', `TỔNG: ${total} ca | 3D: ${total3D} ca${totalHard ? ` | Khó: ${totalHard} ca` : ''}${totalNote ? ` | Note BS: ${totalNote} ca` : ''}`);
   return lines.join('\n');
 }
 async function copyText(text) {
