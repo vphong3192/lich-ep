@@ -72,6 +72,9 @@ header h1::after{content:' ▾';font-size:.78rem;color:var(--muted)}
 .sbtn{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;white-space:nowrap;font-weight:600;font-size:.82rem;position:relative;flex-shrink:0}
 .sbtn.active,.sbtn.active:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
 .sbtn b{font-size:.7rem;line-height:1;padding:1.5px 5px;border-radius:999px;background:rgba(255,255,255,.26)}
+.news-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface-card);color:var(--text);text-decoration:none;white-space:nowrap;font-weight:600;font-size:.82rem;flex-shrink:0;line-height:1.2}
+.news-btn:hover{background:var(--hover);border-color:var(--accent);color:var(--accent)}
+.news-btn svg{color:var(--ktv-note);flex-shrink:0}
 .split-btn{font-size:.78rem;font-weight:700;padding:4px 9px;border-radius:999px;display:none;align-items:center;gap:4px;white-space:nowrap}
 .split-btn.active{background:rgba(var(--accent-rgb),.14);border-color:var(--accent);color:var(--accent)}
 
@@ -114,6 +117,13 @@ input,textarea,select{font:inherit;border:1px solid var(--line);border-radius:8p
 .fgroup button:disabled{opacity:.35;cursor:default}
 .fgroup span{padding:0 8px;font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);border-right:1px solid var(--line);line-height:26px;min-width:44px;text-align:center}
 .drawer-btn{width:100%;text-align:left;padding:8px 10px;border-radius:8px;font-size:.9rem;font-weight:600;display:flex;align-items:center;gap:8px;background:var(--bg)}
+.drawer-link{width:100%;text-align:left;padding:8px 10px;border-radius:8px;border:1px solid var(--line);font-size:.9rem;font-weight:600;display:flex;align-items:center;gap:9px;background:var(--bg);color:var(--text);text-decoration:none}
+.drawer-link:hover{background:var(--hover);border-color:var(--accent)}
+.drawer-link svg{color:var(--ktv-note);flex-shrink:0}
+.drawer-link-txt{min-width:0;flex:1}
+.drawer-link-txt b{display:block;font-size:.9rem;line-height:1.25}
+.drawer-link-txt small{display:block;font-size:.75rem;font-weight:500;color:var(--muted);line-height:1.25}
+.drawer-link-ext{font-size:.85rem;color:var(--muted);flex-shrink:0}
 .drawer-sort{display:flex;flex-direction:column;gap:6px}
 .sort-seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
 .sort-seg button{border:none;border-radius:0;padding:7px 6px;font-size:.82rem;font-weight:600;background:transparent;color:var(--muted);white-space:nowrap}
@@ -380,6 +390,8 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
   .views{display:none}
   .sbtn-lbl{display:none}
   .sbtn{width:34px;height:34px;padding:0;justify-content:center}
+  .news-lbl{display:none}
+  .news-btn{width:34px;height:34px;padding:0;justify-content:center}
   .sbtn b{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;background:#fff;color:#111;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.35)}
   .st-kpis{gap:6px}
   .st-kpi{padding:8px}
@@ -437,6 +449,10 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
         <span class="sbtn-lbl">Tìm &amp; Lọc</span><b id="filterCnt" hidden></b>
       </button>
+      <a id="newsBtn" class="news-btn" href="https://vphong3192.github.io/ban-tin-nhip-tim/" target="_blank" rel="noopener noreferrer" title="Bản tin rối loạn nhịp hàng tuần" aria-label="Bản tin rối loạn nhịp hàng tuần">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h4.5l2.5-6.5 4 12.5 2.5-6H22"/></svg>
+        <span class="news-lbl">Bản tin</span>
+      </a>
       <button id="splitBtn" class="split-btn" type="button" title="Bật / tắt cột chi tiết bên phải">◫ 2 cột</button>
       <button id="vsplitBtn" class="split-btn" type="button" title="Chia trên / dưới">⬓ Chia đôi</button>
     </div>
@@ -477,6 +493,14 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
         <div class="drawer-hint" id="sortModeHint"></div>
       </div>
       <button id="themeBtn" class="drawer-btn" type="button" title="Đổi giao diện Sáng / Tối">🌙 Giao diện Tối</button>
+    </div>
+    <div class="drawer-sec">
+      <div class="drawer-lbl">Cập nhật chuyên môn</div>
+      <a id="drawerNewsLink" class="drawer-link" href="https://vphong3192.github.io/ban-tin-nhip-tim/" target="_blank" rel="noopener noreferrer" title="Mở Bản tin Rối loạn nhịp hàng tuần">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h4.5l2.5-6.5 4 12.5 2.5-6H22"/></svg>
+        <span class="drawer-link-txt"><b>Bản tin Nhịp tim</b><small>Cập nhật rối loạn nhịp hàng tuần</small></span>
+        <span class="drawer-link-ext" aria-hidden="true">↗</span>
+      </a>
     </div>
     <div class="drawer-sec">
       <button id="refreshBtn" class="drawer-btn" type="button" title="Cập nhật dữ liệu mới nhất">↻ Cập nhật dữ liệu mới nhất</button>
@@ -811,6 +835,7 @@ async function start() {
   $('nextBtn').onclick = () => shift(1);
   $('todayBtn').onclick = () => { S.cur = new Date(); S.selectedDay = kOf(S.cur); S.sideDetailId = ''; load(); };
   $('refreshBtn').onclick = () => { closeDrawer(); S.stats.cache = {}; load(true, true); };
+  if ($('drawerNewsLink')) $('drawerNewsLink').onclick = closeDrawer;
   document.querySelectorAll('#views button, #drawerViews button').forEach(b => b.onclick = () => { closeDrawer(); setView(b.dataset.v); });
   $('searchToggleBtn').onclick = () => openSearchModal();
   $('splitBtn').onclick = () => {
